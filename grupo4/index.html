@@ -1,0 +1,655 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grupo 4</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #102b25;
+    font-family: Georgia, serif;
+    overflow: hidden;
+    position: relative;
+    isolation: isolate;
+}
+
+/* Manto de nieve acumulada: contorno irregular en lugar de una banda recta */
+body::after {
+    content: "";
+    position: fixed;
+    z-index: 1;
+    pointer-events: none;
+    left: -3%;
+    bottom: -35px;
+    width: 106%;
+    height: 125px;
+
+    /* Silueta de pequeños montículos y acumulaciones desiguales */
+    clip-path: polygon(
+        0 43%, 3% 39%, 6% 34%, 9% 38%, 12% 25%,
+        15% 29%, 18% 17%, 21% 25%, 24% 31%, 27% 23%,
+        30% 29%, 33% 15%, 36% 22%, 39% 34%, 42% 27%,
+        45% 32%, 48% 19%, 51% 24%, 54% 13%, 57% 23%,
+        60% 30%, 63% 22%, 66% 31%, 69% 18%, 72% 25%,
+        75% 35%, 78% 27%, 81% 32%, 84% 17%, 87% 24%,
+        90% 30%, 93% 20%, 96% 28%, 100% 23%,
+        100% 100%, 0 100%
+    );
+
+    background:
+        radial-gradient(ellipse at 15% 38%, #ffffff 0 12%, transparent 13%),
+        radial-gradient(ellipse at 34% 30%, #ffffff 0 10%, transparent 11%),
+        radial-gradient(ellipse at 55% 27%, #ffffff 0 13%, transparent 14%),
+        radial-gradient(ellipse at 83% 31%, #ffffff 0 12%, transparent 13%),
+        linear-gradient(to bottom, #ffffff 0%, #f5fbff 42%, #dcebf0 100%);
+
+    filter: drop-shadow(0 -5px 8px #dcebf088);
+}
+
+/* Una segunda capa suave da volumen y pequeñas ondulaciones a la nieve */
+body::before {
+    content: "";
+    position: fixed;
+    z-index: 1;
+    pointer-events: none;
+    left: -2%;
+    bottom: -42px;
+    width: 104%;
+    height: 95px;
+    opacity: .8;
+    background:
+        radial-gradient(ellipse at 8% 35%, #fff 0 7%, transparent 7.5%),
+        radial-gradient(ellipse at 25% 28%, #fafdff 0 9%, transparent 9.5%),
+        radial-gradient(ellipse at 46% 38%, #fff 0 8%, transparent 8.5%),
+        radial-gradient(ellipse at 68% 30%, #fafdff 0 10%, transparent 10.5%),
+        radial-gradient(ellipse at 91% 36%, #fff 0 8%, transparent 8.5%);
+    filter: blur(2px);
+}
+
+ 
+.snow {
+
+    position: fixed;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 999;
+
+}
+ 
+.snow span {
+
+    position: absolute;
+
+    top: -30px;
+
+    color: white;
+
+    opacity: 0.9;
+
+    text-shadow: 0 0 10px white;
+
+    animation: snowfall linear infinite;
+    left: var(--left, 50%);
+    font-size: var(--size, 16px);
+    animation-duration: var(--duration, 12s);
+    animation-delay: var(--delay, 0s);
+    will-change: transform;
+}
+
+/* Posiciones y ritmos distintos para evitar una caída uniforme */
+.snow span:nth-child(1)  { --left: 3%;  --size: 13px; --duration: 11s; --delay: -2s; }
+.snow span:nth-child(2)  { --left: 9%;  --size: 20px; --duration: 16s; --delay: -9s; }
+.snow span:nth-child(3)  { --left: 16%; --size: 11px; --duration: 13s; --delay: -5s; }
+.snow span:nth-child(4)  { --left: 23%; --size: 17px; --duration: 18s; --delay: -12s; }
+.snow span:nth-child(5)  { --left: 30%; --size: 12px; --duration: 12s; --delay: -7s; }
+.snow span:nth-child(6)  { --left: 37%; --size: 22px; --duration: 17s; --delay: -3s; }
+.snow span:nth-child(7)  { --left: 44%; --size: 14px; --duration: 14s; --delay: -10s; }
+.snow span:nth-child(8)  { --left: 51%; --size: 19px; --duration: 19s; --delay: -6s; }
+.snow span:nth-child(9)  { --left: 58%; --size: 12px; --duration: 12s; --delay: -4s; }
+.snow span:nth-child(10) { --left: 65%; --size: 16px; --duration: 15s; --delay: -11s; }
+.snow span:nth-child(11) { --left: 72%; --size: 21px; --duration: 18s; --delay: -8s; }
+.snow span:nth-child(12) { --left: 79%; --size: 13px; --duration: 13s; --delay: -1s; }
+.snow span:nth-child(13) { --left: 85%; --size: 18px; --duration: 16s; --delay: -13s; }
+.snow span:nth-child(14) { --left: 90%; --size: 11px; --duration: 12s; --delay: -6s; }
+.snow span:nth-child(15) { --left: 95%; --size: 20px; --duration: 17s; --delay: -9s; }
+.snow span:nth-child(16) { --left: 99%; --size: 14px; --duration: 14s; --delay: -3s; }
+ 
+@keyframes snowfall {
+
+    0% {
+
+        transform: translateY(-30px) rotate(0deg);
+
+        opacity: 0;
+
+    }
+ 
+    10% {
+
+        opacity: 1;
+
+    }
+ 
+    100% {
+
+        transform: translateY(110vh) rotate(360deg);
+
+        opacity: 0.2;
+
+    }
+
+}
+
+
+#open {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.scene {
+    position: relative;
+    z-index: 2;
+    width: min(320px, 85vw);
+    perspective: 1200px;
+}
+
+
+.card {
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 320 / 420;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform .28s ease-out;
+    transform: rotateX(0deg) rotateY(0deg);
+}
+
+/* Nieve asentada sobre el borde superior de la tarjeta */
+.card::after {
+    content: "";
+    position: absolute;
+    z-index: 6;
+    pointer-events: none;
+    top: -5px;
+    left: -3px;
+    width: calc(100% + 6px);
+    height: 19px;
+    border-radius: 50% 45% 35% 30%;
+    background: linear-gradient(to bottom, #fff 0%, #f4fbff 65%, #dcebf0 100%);
+    clip-path: polygon(0 25%, 8% 12%, 17% 23%, 27% 4%, 38% 18%, 49% 7%, 60% 21%, 72% 5%, 83% 18%, 93% 8%, 100% 20%, 100% 72%, 88% 62%, 75% 78%, 61% 64%, 48% 82%, 34% 65%, 20% 79%, 8% 63%, 0 75%);
+    filter: drop-shadow(0 2px 2px #0002);
+}
+
+/* Cuadrícula invisible: permite inclinar la tarjeta sin JavaScript */
+.tilt-zones {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+}
+.tilt-zones .zone { display: block; }
+
+.card:has(.zone:nth-child(1):hover) { transform: rotateX(7deg) rotateY(-7deg); }
+.card:has(.zone:nth-child(2):hover) { transform: rotateX(7deg) rotateY(0deg); }
+.card:has(.zone:nth-child(3):hover) { transform: rotateX(7deg) rotateY(7deg); }
+.card:has(.zone:nth-child(4):hover) { transform: rotateX(0deg) rotateY(-7deg); }
+.card:has(.zone:nth-child(5):hover) { transform: rotateX(0deg) rotateY(0deg); }
+.card:has(.zone:nth-child(6):hover) { transform: rotateX(0deg) rotateY(7deg); }
+.card:has(.zone:nth-child(7):hover) { transform: rotateX(-7deg) rotateY(-7deg); }
+.card:has(.zone:nth-child(8):hover) { transform: rotateX(-7deg) rotateY(0deg); }
+.card:has(.zone:nth-child(9):hover) { transform: rotateX(-7deg) rotateY(7deg); }
+
+
+.inside {
+    position: absolute;
+    inset: 0;
+    background: #fff8e9;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    box-shadow: 0 15px 40px #0005;
+}
+
+.inside h1 {
+    color: #a52e32;
+    font-size: clamp(26px, 8vw, 34px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.inside p {
+    color: #355747;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.star {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+
+.cover {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #b52e38, #791c29);
+    border-radius: 8px;
+    transform-origin: left center;
+    transition: transform 1.2s ease;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    z-index: 2;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    box-shadow: 0 15px 40px #0005;
+}
+
+.cover-content {
+    text-align: center;
+    color: #fff4d6;
+    padding: 15px;
+}
+
+.cover h1 {
+    font-size: clamp(27px, 8vw, 36px);
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.cover p {
+    font-size: 13px;
+    letter-spacing: 3px;
+    line-height: 1.5;
+}
+
+.tree img {
+    height: 80px;
+}
+
+
+#open:checked + .scene .cover {
+    transform: rotateY(-160deg);
+}
+
+.hint {
+    text-align: center;
+    color: #f9e9c5;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-top: 30px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .5; }
+}
+
+/* LUCES NAVIDEÑAS */
+ 
+/* Guirnalda: cada tramo de cable une dos bombillas consecutivas */
+.lights {
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100%;
+     min-height: 42px;
+     padding: 13px 0 0;
+     display: grid;
+     grid-template-columns: repeat(8, minmax(0, 1fr));
+     align-items: start;
+     background: transparent;
+     z-index: 1001;
+     pointer-events: none;
+}
+
+.lights span {
+     display: block;
+     position: relative;
+     justify-self: center;
+     width: 15px;
+     height: 15px;
+     border-radius: 50%;
+     background: #ff3838;
+     box-shadow: 0 0 6px 2px #ff3838, 0 0 15px #ff3838;
+     animation: blink 1s infinite alternate;
+     z-index: 1;
+}
+
+/* Un cable independiente por bombilla; termina bajo la siguiente luz.
+   La curva cae en el centro para dar sensación de cable suelto. */
+.lights span:not(:last-child)::before {
+     content: "";
+     position: absolute;
+     left: 50%;
+     top: -5px;
+     width: calc(100vw / 8);
+     height: 20px;
+     border-bottom: 2px solid #263b2d;
+     border-radius: 0 0 50% 50%;
+     filter: drop-shadow(0 1px 2px #0008);
+     z-index: -1;
+}
+
+.lights span:nth-child(2n) {
+     background: #ffe34a;
+     box-shadow: 0 0 6px 2px #ffe34a, 0 0 15px #ffe34a;
+     animation-delay: .5s;
+}
+
+.lights span:nth-child(3n) {
+     background: #75ff45;
+     box-shadow: 0 0 6px 2px #75ff45, 0 0 15px #75ff45;
+     animation-delay: .8s;
+}
+
+@keyframes blink {
+     from { opacity: .55; filter: brightness(.8); }
+     to   { opacity: 1; filter: brightness(1.5); }
+}
+
+/* En pantallas estrechas, reducimos el tamaño para que no se amontonen */
+@media (max-width: 420px) {
+     .lights { padding-top: 12px; }
+     .lights span { width: 11px; height: 11px; }
+     .lights span:not(:last-child)::before {
+          height: 16px;
+          border-bottom-width: 1.5px;
+     }
+}
+
+
+/* PAPÁ NOEL: cruza la pantalla periódicamente por detrás de la tarjeta */
+.santa-runner {
+    position: fixed;
+    top: 50%;
+    left: 0;
+    z-index: 1; /* La tarjeta (.scene) tiene z-index: 2 y queda por delante */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: max-content;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    animation: santa-cross 22s linear infinite;
+    animation-delay: 3s;
+}
+
+.santa-runner .santa {
+    display: block;
+    width: clamp(100px, 15vw, 170px);
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 3px #0006);
+}
+
+.santa-runner .hoho {
+    color: #fff1d2;
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 4vw, 34px);
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 0 #9c202b, 0 0 8px #fff5;
+}
+
+@keyframes santa-cross {
+    0% {
+        transform: translateX(110vw) translateY(-50%);
+        opacity: 0;
+    }
+    5% { opacity: 1; }
+    90% { opacity: 1; }
+    100% {
+        transform: translateX(-120%) translateY(-50%);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .santa-runner {
+        animation: none;
+        display: none;
+    }
+}
+
+
+/* ÁRBOL NAVIDEÑO VECTORIAL: decoración fija en el lateral derecho */
+.christmas-tree {
+    position: fixed;
+    right: 6.5%;
+    bottom: 2.5%;
+    width: clamp(190px, 24vw, 310px);
+    height: auto;
+    z-index: 2;
+    pointer-events: none;
+    filter: drop-shadow(0 8px 8px #0005);
+}
+
+.christmas-tree svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+@media (max-width: 700px) {
+    .christmas-tree {
+        right: 2%;
+        bottom: 2%;
+        width: clamp(125px, 30vw, 190px);
+    }
+}
+
+</style>
+</head>
+
+<body>
+    <!-- LUCES -->
+    <div class="lights">
+        <span></span><span></span>
+        <span></span><span></span>
+        <span></span><span></span>
+        <span></span><span></span>
+    </div>
+ 
+    <div class="snow" id="snow">
+        <span>❄️</span>
+        <span>❄️</span>
+        <span>❄️</span>
+        <span>❄️</span>
+        <span>❄️</span>
+        <span>❄️</span>
+        <span>❄️</span>
+        <span>❄️</span>
+        <span>❄️</span>
+        <span>❄️</span>
+        <span>❄️</span>
+        <span>❄️</span>
+        <span>❄️</span>
+        <span>❄️</span>
+        <span>❄️</span>
+        <span>❄️</span>
+    </div>
+
+    <!-- Papá Noel y su saludo: atraviesan la escena detrás de la tarjeta -->
+    <div class="santa-runner" aria-hidden="true">
+        <img class="santa" src="img/papanoel.png" alt="">
+        <span class="hoho">HOHOHO!</span>
+    </div>
+
+<!-- Árbol de Navidad decorativo en SVG vectorial -->
+<div class="christmas-tree" aria-hidden="true">
+    <svg viewBox="0 0 300 390" xmlns="http://www.w3.org/2000/svg" role="img">
+        <defs>
+            <linearGradient id="treeGreen" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#35b85a"/>
+                <stop offset="1" stop-color="#08763c"/>
+            </linearGradient>
+            <linearGradient id="starGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff28a"/>
+                <stop offset="1" stop-color="#f2a900"/>
+            </linearGradient>
+        </defs>
+
+        <!-- Estrella -->
+        <path d="M150 8 L161 34 L189 36 L168 55 L174 83 L150 68 L126 83 L132 55 L111 36 L139 34 Z"
+              fill="url(#starGold)" stroke="#75451c" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M150 25 L155 43 L174 43 L159 55 L164 72 L150 62 L136 72 L141 55 L126 43 L145 43 Z"
+              fill="#fff3a6" opacity=".55"/>
+
+        <!-- Tronco -->
+        <path d="M128 300 L172 300 L180 375 L120 375 Z"
+              fill="#8b4b28" stroke="#573018" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M140 310 L140 366 M160 310 L160 366" stroke="#bd7940" stroke-width="5" opacity=".7"/>
+
+        <!-- Silueta de las ramas -->
+        <path d="M150 78
+                 C135 105 118 124 90 151
+                 L119 147
+                 C103 170 82 190 54 216
+                 L101 207
+                 C83 235 62 258 28 286
+                 C72 278 105 275 150 275
+                 C195 275 228 278 272 286
+                 C238 258 217 235 199 207
+                 L246 216
+                 C218 190 197 170 181 147
+                 L210 151
+                 C182 124 165 105 150 78 Z"
+              fill="url(#treeGreen)" stroke="#07552f" stroke-width="7" stroke-linejoin="round"/>
+
+        <!-- Capas de ramas con bordes suaves -->
+        <path d="M150 91 C137 123 119 141 99 159 C124 154 139 157 150 174
+                 C161 157 176 154 201 159 C181 141 163 123 150 91Z"
+              fill="#42c96a" opacity=".65"/>
+        <path d="M150 158 C132 190 110 211 78 237 C111 229 136 235 150 253
+                 C164 235 189 229 222 237 C190 211 168 190 150 158Z"
+              fill="#42c96a" opacity=".55"/>
+
+        <!-- Guirnalda -->
+        <path d="M104 151 C143 177 164 177 198 151
+                 M75 218 C119 246 178 246 225 218
+                 M48 276 C108 299 192 299 252 276"
+              fill="none" stroke="#f6d35b" stroke-width="5" stroke-linecap="round"/>
+
+        <!-- Bolas de colores -->
+        <g stroke="#fff4d0" stroke-width="2">
+            <circle cx="119" cy="139" r="9" fill="#e83f43"/>
+            <circle cx="174" cy="163" r="9" fill="#f6c945"/>
+            <circle cx="91" cy="199" r="10" fill="#4fc3e8"/>
+            <circle cx="151" cy="213" r="11" fill="#e83f43"/>
+            <circle cx="211" cy="198" r="10" fill="#f6c945"/>
+            <circle cx="66" cy="264" r="10" fill="#f6c945"/>
+            <circle cx="119" cy="273" r="9" fill="#e83f43"/>
+            <circle cx="184" cy="270" r="10" fill="#4fc3e8"/>
+            <circle cx="238" cy="263" r="9" fill="#e83f43"/>
+        </g>
+
+        <!-- Brillos -->
+        <g fill="#fff8d8" opacity=".9">
+            <circle cx="116" cy="136" r="3"/>
+            <circle cx="88" cy="196" r="3"/>
+            <circle cx="148" cy="209" r="3.5"/>
+            <circle cx="208" cy="195" r="3"/>
+            <circle cx="63" cy="261" r="3"/>
+            <circle cx="181" cy="267" r="3"/>
+        </g>
+    </svg>
+</div>
+
+<input type="checkbox" id="open">
+
+<div class="scene">
+
+    <label class="card" for="open">
+
+        <div class="inside">
+
+            <div class="star">✨</div>
+
+            <h1>¡Feliz Navidad!</h1>
+
+            <p>
+                Cerramos trimestre con el RA de supervivencia aprobado. ¡Disfruta mucho de las fiestas!
+                <br><br>
+                ¡FELIZ NAVIDAD Y PROSPERO AÑO NUEVO!
+            </p>
+
+            <div style="font-size:30px; margin-top:20px">
+                🎄 ❤️ 🎁
+            </div>
+
+        </div>
+
+        <!-- FRONT COVER -->
+        <div class="cover">
+
+
+            <div class="cover-content">
+
+                <div class="tree">
+                    <img src="img/perrito.webp">
+                </div>
+
+                <h1>¡Feliz Navidad!</h1>
+
+                <p>Daniel Diez González<br> Zaire Desire Vargas <br> Sergio Martín Orantos</p>
+
+                <div style="font-size:35px; margin-top:20px">
+                    ✨
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Zonas transparentes para orientar la inclinación con CSS -->
+        <div class="tilt-zones" aria-hidden="true">
+            <span class="zone"></span><span class="zone"></span><span class="zone"></span>
+            <span class="zone"></span><span class="zone"></span><span class="zone"></span>
+            <span class="zone"></span><span class="zone"></span><span class="zone"></span>
+        </div>
+
+    </label>
+
+    <div class="hint">✦ CLICK PARA ABRIR ✦</div>
+
+</div>
+
+</body>
+</html>
