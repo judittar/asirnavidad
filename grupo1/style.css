@@ -1,0 +1,478 @@
+/* --- RESET Y FUENTES --- */
+
+{
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background: radial-gradient(circle at top, #3b281e 0%, #24160f 65%, #160d08 100%);
+color: #ffffff;
+min-height: 100vh;
+overflow-x: hidden;
+position: relative;
+}
+
+/* --- ENCABEZADO FLOTANTE --- */
+.encabezado-navidad {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+z-index: 30;
+display: flex;
+flex-wrap: wrap;
+align-items: flex-start;
+justify-content: space-between;
+padding: 18px 24px;
+gap: 14px;
+pointer-events: none;
+}
+
+.tarjeta-titulo {
+background: rgba(19, 23, 38, 0.88);
+backdrop-filter: blur(10px);
+border: 1px solid rgba(255, 255, 255, 0.14);
+padding: 14px 22px;
+border-radius: 18px;
+box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+pointer-events: auto;
+}
+
+.titulo-principal {
+font-family: Georgia, 'Times New Roman', serif;
+font-size: clamp(1.3rem, 3vw, 1.85rem);
+color: #fde047;
+letter-spacing: 0.4px;
+}
+
+.autores {
+margin-top: 4px;
+font-size: 0.85rem;
+font-weight: 700;
+color: #fcd34d;
+letter-spacing: 0.8px;
+}
+
+.instrucciones {
+margin-top: 3px;
+font-size: 0.75rem;
+color: #cbd5e1;
+}
+
+.acciones-superiores {
+display: flex;
+align-items: center;
+flex-wrap: wrap;
+gap: 10px;
+pointer-events: auto;
+margin-top: 4px;
+}
+
+.boton-dejar-regalo {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+background: #dc2626;
+color: #ffffff;
+text-decoration: none;
+font-weight: 700;
+font-size: 0.9rem;
+padding: 12px 20px;
+border-radius: 12px;
+box-shadow: 0 8px 22px rgba(220, 38, 38, 0.45);
+transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.boton-dejar-regalo:hover {
+background: #ef4444;
+transform: translateY(-2px);
+box-shadow: 0 12px 26px rgba(220, 38, 38, 0.6);
+}
+
+.subtexto-boton {
+font-size: 0.75rem;
+font-weight: 400;
+opacity: 0.92;
+}
+
+/* --- GUIRNALDA DE LUCES SUPERIOR --- */
+.guirnalda-luces {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+height: 28px;
+display: flex;
+justify-content: space-around;
+align-items: flex-start;
+z-index: 20;
+pointer-events: none;
+}
+
+.bombilla {
+width: 12px;
+height: 18px;
+border-radius: 50% 50% 60% 60%;
+margin-top: 6px;
+animation: parpadeo 2s infinite alternate;
+}
+
+.bombilla.roja { background: #ef4444; box-shadow: 0 0 12px #ef4444; animation-delay: 0s; }
+.bombilla.dorada { background: #facc15; box-shadow: 0 0 12px #facc15; animation-delay: 0.5s; }
+.bombilla.verde { background: #22c55e; box-shadow: 0 0 12px #22c55e; animation-delay: 1s; }
+.bombilla.azul { background: #3b82f6; box-shadow: 0 0 12px #3b82f6; animation-delay: 1.5s; }
+
+@keyframes parpadeo {
+0% { opacity: 0.45; transform: scale(0.95); }
+100% { opacity: 1; transform: scale(1.1); }
+}
+
+/* --- NIEVE CAYENDO (CSS PURO) --- */
+.nieve {
+position: fixed;
+inset: 0;
+pointer-events: none;
+z-index: 15;
+overflow: hidden;
+}
+
+.copo {
+position: absolute;
+top: -10px;
+background: rgba(255, 255, 255, 0.8);
+border-radius: 50%;
+animation: caer linear infinite;
+}
+
+.copo:nth-child(1) { left: 8%; width: 6px; height: 6px; animation-duration: 9s; }
+.copo:nth-child(2) { left: 18%; width: 4px; height: 4px; animation-duration: 12s; animation-delay: 2s; }
+.copo:nth-child(3) { left: 32%; width: 7px; height: 7px; animation-duration: 10s; animation-delay: 1s; }
+.copo:nth-child(4) { left: 48%; width: 5px; height: 5px; animation-duration: 14s; animation-delay: 3s; }
+.copo:nth-child(5) { left: 62%; width: 6px; height: 6px; animation-duration: 11s; animation-delay: 0.5s; }
+.copo:nth-child(6) { left: 76%; width: 4px; height: 4px; animation-duration: 13s; animation-delay: 4s; }
+.copo:nth-child(7) { left: 88%; width: 7px; height: 7px; animation-duration: 9.5s; animation-delay: 1.8s; }
+.copo:nth-child(8) { left: 94%; width: 5px; height: 5px; animation-duration: 12.5s; animation-delay: 2.5s; }
+
+@keyframes caer {
+0% { transform: translateY(-10px) translateX(0); opacity: 0.9; }
+100% { transform: translateY(105vh) translateX(25px); opacity: 0.2; }
+}
+
+/* --- ESCENA PRINCIPAL --- */
+.escena {
+position: relative;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: flex-end;
+padding-bottom: 45px;
+z-index: 10;
+}
+
+/* Suelo de madera */
+.suelo {
+position: fixed;
+bottom: 0;
+left: 0;
+right: 0;
+height: 28vh;
+background: linear-gradient(180deg, #4a2e1b 0%, #2c1a0e 100%);
+border-top: 4px solid #352013;
+z-index: 2;
+}
+
+/* --- ÁRBOL DE NAVIDAD CON VOLUMEN --- */
+.arbol-contenedor {
+position: relative;
+display: flex;
+flex-direction: column;
+align-items: center;
+z-index: 10;
+margin-bottom: 20px;
+}
+
+.estrella {
+font-size: 3.4rem;
+color: #fde047;
+text-shadow: 0 0 22px #facc15, 0 0 40px #f59e0b;
+margin-bottom: -18px;
+z-index: 20;
+animation: brillar 1.8s infinite alternate;
+}
+
+@keyframes brillar {
+0% { transform: scale(0.95) rotate(-4deg); }
+100% { transform: scale(1.1) rotate(4deg); }
+}
+
+.nivel {
+position: relative;
+width: 0;
+height: 0;
+border-left: solid transparent;
+border-right: solid transparent;
+border-bottom: solid;
+filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.45));
+}
+
+.nivel-1 {
+border-left-width: 70px;
+border-right-width: 70px;
+border-bottom-width: 90px;
+border-bottom-color: #166534;
+z-index: 15;
+}
+
+.nivel-2 {
+margin-top: -42px;
+border-left-width: 105px;
+border-right-width: 105px;
+border-bottom-width: 115px;
+border-bottom-color: #15803d;
+z-index: 14;
+}
+
+.nivel-3 {
+margin-top: -55px;
+border-left-width: 140px;
+border-right-width: 140px;
+border-bottom-width: 135px;
+border-bottom-color: #14532d;
+z-index: 13;
+}
+
+.nivel-4 {
+margin-top: -65px;
+border-left-width: 175px;
+border-right-width: 175px;
+border-bottom-width: 150px;
+border-bottom-color: #0f3d23;
+z-index: 12;
+}
+
+/* Esferas y luces en el árbol */
+.esfera {
+position: absolute;
+width: 16px;
+height: 16px;
+border-radius: 50%;
+box-shadow: inset -3px -3px 6px rgba(0, 0, 0, 0.4), 0 0 12px currentColor;
+animation: parpadeo 2.2s infinite alternate;
+}
+
+.e-roja { background: #ef4444; color: #ef4444; }
+.e-dorada { background: #facc15; color: #facc15; animation-delay: 0.7s; }
+.e-azul { background: #38bdf8; color: #38bdf8; animation-delay: 1.2s; }
+.e-rosa { background: #f472b6; color: #f472b6; animation-delay: 0.4s; }
+
+.tronco {
+width: 56px;
+height: 62px;
+background: linear-gradient(90deg, #2b180d, #4a2a17, #2b180d);
+border-radius: 0 0 8px 8px;
+z-index: 11;
+box-shadow: 0 10px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Manta circular roja */
+.manta-circular {
+position: relative;
+width: 390px;
+max-width: 90vw;
+height: 62px;
+background: radial-gradient(ellipse at center, #991b1b 0%, #7f1d1d 70%, #5c1313 100%);
+border: 5px solid #f8fafc;
+border-radius: 50%;
+margin-top: -24px;
+z-index: 9;
+box-shadow: 0 12px 25px rgba(0, 0, 0, 0.55);
+}
+
+/* --- REGALOS DEBAJO DEL ÁRBOL --- */
+.regalos-fila {
+position: relative;
+display: flex;
+align-items: flex-end;
+justify-content: center;
+gap: 24px;
+margin-top: -54px;
+z-index: 16;
+}
+
+.regalo {
+position: relative;
+border-radius: 6px;
+box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+transition: transform 0.25s ease;
+text-decoration: none;
+display: block;
+}
+
+.regalo:hover {
+transform: translateY(-8px) scale(1.05);
+}
+
+.regalo-1 { width: 64px; height: 54px; background: linear-gradient(135deg, #dc2626, #991b1b); }
+.regalo-2 { width: 52px; height: 74px; background: linear-gradient(135deg, #2563eb, #1e3a8a); }
+.regalo-3 { width: 78px; height: 48px; background: linear-gradient(135deg, #16a34a, #14532d); }
+
+.lazo-v {
+position: absolute;
+top: 0;
+bottom: 0;
+left: 50%;
+width: 10px;
+transform: translateX(-50%);
+background: #facc15;
+}
+
+.lazo-h {
+position: absolute;
+left: 0;
+right: 0;
+top: 50%;
+height: 10px;
+transform: translateY(-50%);
+background: #facc15;
+}
+
+.mono {
+position: absolute;
+top: -14px;
+left: 50%;
+transform: translateX(-50%);
+font-size: 1.3rem;
+}
+
+/* --- MODALES CON CSS PURO (:target) --- */
+.modal-css {
+position: fixed;
+inset: 0;
+z-index: 50;
+background: rgba(0, 0, 0, 0.72);
+backdrop-filter: blur(6px);
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 16px;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.25s ease;
+}
+
+.modal-css:target {
+opacity: 1;
+pointer-events: auto;
+}
+
+.modal-caja {
+background: rgba(15, 23, 42, 0.96);
+border: 1px solid rgba(250, 204, 21, 0.35);
+border-radius: 22px;
+width: 100%;
+max-width: 460px;
+max-height: 90vh;
+overflow-y: auto;
+padding: 24px;
+box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.modal-cabecera {
+display: flex;
+justify-content: space-between;
+align-items: center;
+border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+padding-bottom: 12px;
+margin-bottom: 16px;
+}
+
+.modal-cabecera h2 {
+font-family: Georgia, serif;
+color: #fde047;
+font-size: 1.3rem;
+}
+
+.cerrar-modal {
+color: #cbd5e1;
+text-decoration: none;
+font-size: 1.2rem;
+padding: 4px 10px;
+border-radius: 8px;
+}
+
+.cerrar-modal:hover {
+background: rgba(255, 255, 255, 0.1);
+color: #ffffff;
+}
+
+.campo {
+margin-bottom: 14px;
+}
+
+.campo label {
+display: block;
+font-size: 0.78rem;
+font-weight: 700;
+text-transform: uppercase;
+color: #cbd5e1;
+margin-bottom: 6px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+width: 100%;
+padding: 10px 12px;
+border-radius: 10px;
+border: 1px solid rgba(255, 255, 255, 0.16);
+background: rgba(30, 41, 59, 0.9);
+color: #ffffff;
+font-size: 0.9rem;
+font-family: inherit;
+}
+
+.campo-doble {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+}
+
+.btn-entregar {
+display: block;
+width: 100%;
+text-align: center;
+text-decoration: none;
+background: linear-gradient(90deg, #eab308, #f59e0b);
+color: #0f172a;
+font-weight: 700;
+padding: 12px;
+border: none;
+border-radius: 12px;
+cursor: pointer;
+font-size: 0.95rem;
+margin-top: 6px;
+}
+
+.carta-abierta {
+background: #fffdf7;
+color: #1e293b;
+border: 2px solid #eab308;
+border-radius: 14px;
+padding: 18px;
+line-height: 1.6;
+}
+
+.carta-abierta p {
+margin: 10px 0;
+}
+
+.firma {
+text-align: right;
+font-family: Georgia, serif;
+color: #b91c1c;
+font-weight: 700;
+}

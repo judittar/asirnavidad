@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Árbol de los deseos 1º ASIR</title>
+    <!-- Enlace al archivo CSS separado -->
+    <link rel="stylesheet" href="file:///C:/Users/Alumno/Documents/Carta%20Navideña/style.css">
+</head>
+<body>
+
+    <!-- Guirnalda superior animada -->
+    <div class="guirnalda-luces">
+        <span class="bombilla roja"></span>
+        <span class="bombilla dorada"></span>
+        <span class="bombilla verde"></span>
+        <span class="bombilla azul"></span>
+        <span class="bombilla roja"></span>
+        <span class="bombilla dorada"></span>
+        <span class="bombilla verde"></span>
+        <span class="bombilla azul"></span>
+    </div>
+
+    <!-- Nieve cayendo -->
+    <div class="nieve">
+        <span class="copo"></span>
+        <span class="copo"></span>
+        <span class="copo"></span>
+        <span class="copo"></span>
+        <span class="copo"></span>
+        <span class="copo"></span>
+        <span class="copo"></span>
+        <span class="copo"></span>
+    </div>
+
+    <!-- Encabezado flotante -->
+    <header class="encabezado-navidad">
+        <div class="tarjeta-titulo">
+            <h1 class="titulo-principal">✨ Árbol de los deseos 1º ASIR</h1>
+            <p class="autores">Fernando-Luis-Naoomi</p>
+            <p class="instrucciones">Toca un regalo para leer su carta • Versión 100% HTML y CSS</p>
+        </div>
+
+        <div class="acciones-superiores">
+            <a href="#modal-crear" class="boton-dejar-regalo">
+                <span>🎁</span> Dar Regalo <span class="subtexto-boton">- selecciona para crear regalo</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Escena principal -->
+    <main class="escena">
+        <div class="suelo"></div>
+
+        <div class="arbol-contenedor">
+            <div class="estrella">★</div>
+
+            <div class="nivel nivel-1">
+                <span class="esfera e-roja" style="top: 38px; left: -12px;"></span>
+                <span class="esfera e-dorada" style="top: 58px; left: 16px;"></span>
+            </div>
+
+            <div class="nivel nivel-2">
+                <span class="esfera e-azul" style="top: 42px; left: -32px;"></span>
+                <span class="esfera e-roja" style="top: 68px; left: 26px;"></span>
+                <span class="esfera e-rosa" style="top: 86px; left: -8px;"></span>
+            </div>
+
+            <div class="nivel nivel-3">
+                <span class="esfera e-dorada" style="top: 48px; left: -55px;"></span>
+                <span class="esfera e-roja" style="top: 72px; left: 45px;"></span>
+                <span class="esfera e-azul" style="top: 98px; left: -24px;"></span>
+                <span class="esfera e-dorada" style="top: 102px; left: 12px;"></span>
+            </div>
+
+            <div class="nivel nivel-4">
+                <span class="esfera e-rosa" style="top: 56px; left: -78px;"></span>
+                <span class="esfera e-dorada" style="top: 82px; left: 72px;"></span>
+                <span class="esfera e-roja" style="top: 112px; left: -38px;"></span>
+                <span class="esfera e-azul" style="top: 118px; left: 28px;"></span>
+            </div>
+
+            <div class="tronco"></div>
+            <div class="manta-circular"></div>
+
+            <!-- Regalos interactivos -->
+            <div class="regalos-fila">
+                <a href="#modal-regalo" class="regalo regalo-1" title="Abrir regalo">
+                    <span class="mono">🎀</span>
+                    <span class="lazo-v"></span>
+                    <span class="lazo-h"></span>
+                </a>
+                <a href="#modal-regalo" class="regalo regalo-2" title="Abrir regalo">
+                    <span class="mono">🎀</span>
+                    <span class="lazo-v"></span>
+                    <span class="lazo-h"></span>
+                </a>
+                <a href="#modal-regalo" class="regalo regalo-3" title="Abrir regalo">
+                    <span class="mono">🎀</span>
+                    <span class="lazo-v"></span>
+                    <span class="lazo-h"></span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL: Crear Regalo (Solo visual con CSS :target) -->
+    <div id="modal-crear" class="modal-css">
+        <div class="modal-caja">
+            <div class="modal-cabecera">
+                <h2>Personaliza tu Regalo</h2>
+                <a href="#" class="cerrar-modal" aria-label="Cerrar">✕</a>
+            </div>
+
+            <form action="#modal-confirmacion">
+                <div class="campo">
+                    <label for="tipo-caja">Tipo de Caja</label>
+                    <select id="tipo-caja">
+                        <option>Clásica</option>
+                        <option>Alta</option>
+                        <option>Ancha</option>
+                    </select>
+                </div>
+
+                <div class="campo-doble">
+                    <div class="campo">
+                        <label for="color-caja">Color de la Caja</label>
+                        <select id="color-caja">
+                            <option>Rojo Navideño</option>
+                            <option>Verde Pino</option>
+                            <option>Azul Marino</option>
+                            <option>Dorado</option>
+                            <option>Blanco</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="color-lazo">Color del Lazo</label>
+                        <select id="color-lazo">
+                            <option>Dorado</option>
+                            <option>Rojo</option>
+                            <option>Plateado</option>
+                            <option>Blanco</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="destinatario">¿A quién va dedicado? (Remitente anónimo)</label>
+                    <input id="destinatario" type="text" placeholder="Nombre de quien lo recibe" required>
+                </div>
+
+                <div class="campo">
+                    <label for="codigo">Código de privilegio (opcional)</label>
+                    <input id="codigo" type="password" placeholder="Opcional: ej. navidad2026">
+                </div>
+
+                <div class="campo">
+                    <label for="mensaje">Mensaje Navideño</label>
+                    <textarea id="mensaje" rows="4" placeholder="Escribe aquí tu deseo..." required></textarea>
+                </div>
+
+                <a href="#modal-regalo" class="btn-entregar">🎄 Entregar Regalo debajo del Árbol</a>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Ver Regalo -->
+    <div id="modal-regalo" class="modal-css">
+        <div class="modal-caja">
+            <div class="modal-cabecera">
+                <h2>Regalo Especial</h2>
+                <a href="#" class="cerrar-modal" aria-label="Cerrar">✕</a>
+            </div>
+
+            <div class="carta-abierta">
+                <strong>Para: Invitado 🎄</strong>
+                <p>
+                    ¡Feliz Navidad! Que estas fiestas estén llenas de paz, alegría y buenos deseos para toda la clase de 1º ASIR.
+                </p>
+                <div class="firma">Con cariño, Anónimo</div>
+            </div>
+
+            <a href="#" class="btn-entregar" style="margin-top: 16px;">Volver al Árbol</a>
+        </div>
+    </div>
+
+</body>
+</html>
