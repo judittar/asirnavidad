@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Index 3</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <!-- ========== SALÓN NAVIDEÑO DE FONDO ========== -->
+  <div class="salon" aria-hidden="true">
+
+    <div class="pared"></div>
+    <div class="guirnalda"></div>
+
+    <!-- Ventana nocturna con corona navideña -->
+    <div class="ventana">
+      <i class="luna"></i>
+      <i class="corona"></i>
+    </div>
+
+    <div class="suelo"><i class="alfombra"></i></div>
+
+    <!-- Árbol de Navidad -->
+    <div class="arbolito">
+      <i class="tier t1"></i>
+      <i class="tier t2"></i>
+      <i class="tier t3"></i>
+      <i class="tronco-a"></i>
+      <i class="estrella-a"></i>
+      <b class="foco f1"></b><b class="foco f2"></b><b class="foco f3"></b>
+      <b class="foco f4"></b><b class="foco f5"></b><b class="foco f6"></b>
+      <b class="foco f7"></b><b class="foco f8"></b><b class="foco f9"></b>
+    </div>
+
+    <!-- Paquetes de regalo -->
+    <div class="paquete p1"></div>
+    <div class="paquete p2"></div>
+    <div class="paquete p3"></div>
+    <div class="paquete p4"></div>
+
+    <!-- Chimenea con fuego -->
+    <div class="chimenea">
+      <div class="cuerpo"></div>
+
+      <div class="hogar">
+        <div class="brasas"></div>
+
+        <div class="fuego">
+          <i class="llama l1"></i>
+          <i class="llama l2"></i>
+          <i class="llama l3"></i>
+          <i class="llama l4"></i>
+          <i class="llama l5"></i>
+          <i class="llama l6"></i>
+          <i class="llama l7"></i>
+          <i class="llama l8"></i>
+        </div>
+
+        <div class="lenos"><i></i><i></i></div>
+
+        <div class="chispas">
+          <i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+
+      <div class="repisa">
+        <i class="vela v1"></i>
+        <i class="vela v2"></i>
+      </div>
+
+      <div class="calcetin c1"></div>
+      <div class="calcetin c2"></div>
+      <div class="calcetin c3"></div>
+    </div>
+
+    <!-- Luz cálida del fuego sobre toda la habitación -->
+    <div class="resplandor"></div>
+  </div>
+
+  <!-- Interruptor que abre/cierra la tarjeta (sin JavaScript) -->
+  <input type="checkbox" id="abrir" hidden>
+
+  <main class="escena">
+    <label for="abrir" class="tarjeta" title="Haz clic para abrir la tarjeta">
+
+      <!-- Portada: gira como la hoja de un libro -->
+      <div class="portada">
+
+        <!-- Cara exterior -->
+        <div class="cara frente">
+          <div class="arbol">
+            <i class="estrella"></i>
+            <i class="piso piso1"></i>
+            <i class="piso piso2"></i>
+            <i class="piso piso3"></i>
+            <i class="tronco"></i>
+            <b class="bola b1"></b>
+            <b class="bola b2"></b>
+            <b class="bola b3"></b>
+            <b class="bola b4"></b>
+            <b class="bola b5"></b>
+          </div>
+          <h1>¡Feliz Navidad!</h1>
+          <p class="pista">Toca para abrir 🎁</p>
+        </div>
+
+        <!-- Cara interior izquierda -->
+        <div class="cara dorso">
+          <div class="regalo">
+            <i class="tapa"></i>
+            <i class="caja"></i>
+          </div>
+          <p class="pista">Pasa el ratón por el regalo</p>
+        </div>
+
+      </div>
+
+      <!-- Página interior derecha -->
+      <div class="interior">
+        <h2>Compañeros del CIFP Camino de la miranda</h2>
+        <p>
+          Queremos desearos una feliz navidad, que disfruteis de las festividades en esta epoca del año tan especial! 💯
+        </p>
+        <p>
+          ¡Os deseo un próspero Año Nuevo lleno de sueños cumplidos y mejores notas!
+        </p>
+        <p class="firma">Con cariño vuestros compañeros de ASIR, Pedro, Alvaro y Maria! ❤</p>
+        <div class="luces" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+
+    </label>
+
+    <!-- Tus manos sosteniendo la tarjeta (vista en primera persona) -->
+    <div class="mano izq" aria-hidden="true">
+      <i class="palma"></i>
+      <i class="pulgar"></i>
+      <i class="manga"></i>
+    </div>
+    <div class="mano der" aria-hidden="true">
+      <i class="palma"></i>
+      <i class="pulgar"></i>
+      <i class="manga"></i>
+    </div>
+  </main>
+
+  <!-- Luz del fuego sobre la tarjeta y viñeta de cámara -->
+  <div class="luz-fuego" aria-hidden="true"></div>
+  <div class="vineta" aria-hidden="true"></div>
+
+</body>
+</html>

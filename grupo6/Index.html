@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Felices Fiestas y Próspero Año 2027! · 1º ASIR</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --rojo-intenso: #b91c1c;
+        --rojo-oscuro: #6b0f12;
+        --rojo-brillo: #ef4444;
+        --verde-oscuro: #052017;
+        --verde-esmeralda: #0d4231;
+        --dorado-claro: #fde68a;
+        --dorado-medio: #d4af37;
+        --dorado-oscuro: #926f10;
+        --plata-claro: #ffffff;
+        --plata-medio: #cbd5e1;
+        --papel-crema: #fffbeb;
+        --papel-sombra: #f3e5b5;
+        --tinta-oscura: #2b1810;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background:
+            radial-gradient(circle at 15% 15%, rgba(185, 28, 28, 0.35) 0%, transparent 45%),
+            radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.16) 0%, transparent 40%),
+            linear-gradient(165deg, var(--rojo-oscuro) 0%, var(--verde-esmeralda) 45%, var(--verde-oscuro) 100%);
+        color: var(--plata-claro);
+        font-family: 'Montserrat', sans-serif;
+        margin: 0;
+        padding: 115px 16px 60px;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    /* TIRA SUPERIOR DE BOLAS DE NAVIDAD */
+    .zona-bolas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 30;
+        background: linear-gradient(180deg, rgba(15, 10, 12, 0.94) 0%, rgba(15, 10, 12, 0.75) 75%, transparent 100%);
+        padding-bottom: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .cable-bolas {
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--dorado-oscuro), var(--plata-medio), var(--dorado-claro), var(--plata-medio), var(--dorado-oscuro));
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .tira-bolas {
+        list-style: none;
+        margin: 0;
+        padding: 0 10px;
+        width: 100%;
+        max-width: 1240px;
+        display: flex;
+        justify-content: space-around;
+        align-items: flex-start;
+    }
+
+    .bola-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transform-origin: top center;
+    }
+
+    .hilo-bola {
+        width: 2px;
+        height: 14px;
+        background: var(--plata-medio);
+    }
+
+    .casquillo {
+        width: 10px;
+        height: 6px;
+        background: var(--dorado-claro);
+        border-radius: 2px 2px 0 0;
+    }
+
+    .bola {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        position: relative;
+        transition: transform 0.3s, box-shadow 0.4s, filter 0.4s;
+    }
+
+    .bola::after {
+        content: "";
+        position: absolute;
+        top: 4px;
+        left: 5px;
+        width: 6px;
+        height: 4px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.75);
+        transform: rotate(-25deg);
+    }
+
+    .bola.rojo { background: radial-gradient(circle at 30% 30%, #ff6b6b, var(--rojo-intenso) 65%, #450a0a 100%); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5); }
+    .bola.dorado { background: radial-gradient(circle at 30% 30%, #fffbeb, var(--dorado-claro) 50%, var(--dorado-oscuro) 100%); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5); }
+    .bola.plata { background: radial-gradient(circle at 30% 30%, #ffffff, var(--plata-medio) 60%, #64748b 100%); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5); }
+    .bola.verde { background: radial-gradient(circle at 30% 30%, #34d399, #0f766e 65%, #042f2e 100%); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5); }
+
+    .tira-bolas.luces-activas .bola.rojo { box-shadow: 0 0 18px 5px rgba(239, 68, 68, 0.95); filter: brightness(1.25); }
+    .tira-bolas.luces-activas .bola.dorado { box-shadow: 0 0 18px 5px rgba(253, 230, 138, 0.95); filter: brightness(1.25); }
+    .tira-bolas.luces-activas .bola.plata { box-shadow: 0 0 18px 5px rgba(255, 255, 255, 0.95); filter: brightness(1.25); }
+    .tira-bolas.luces-activas .bola.verde { box-shadow: 0 0 18px 5px rgba(52, 211, 153, 0.95); filter: brightness(1.25); }
+
+    .tira-bolas.moviendo .bola-item { animation: balanceoBola 1.4s ease-in-out infinite alternate; }
+    .tira-bolas.moviendo .bola-item:nth-child(even) { animation-direction: alternate-reverse; }
+
+    @keyframes balanceoBola {
+        0% { transform: rotate(-18deg); }
+        100% { transform: rotate(18deg); }
+    }
+
+    .control-bolas {
+        margin-top: 8px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .btn-bolas {
+        background: linear-gradient(135deg, var(--rojo-intenso), #7f1d1d);
+        color: var(--dorado-claro);
+        border: 1.5px solid var(--dorado-medio);
+        padding: 6px 16px;
+        border-radius: 999px;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+        transition: transform 0.2s, box-shadow 0.3s, background 0.3s;
+    }
+
+    .btn-bolas:hover { transform: translateY(-1px) scale(1.03); box-shadow: 0 0 16px rgba(212, 175, 55, 0.55); }
+    .btn-bolas.encendido { background: linear-gradient(135deg, var(--dorado-medio), var(--dorado-oscuro)); color: #1a0909; border-color: var(--plata-claro); }
+
+    /* PANEL DE VILLANCICO CON LETRA DE FONDO */
+    .barra-villancico {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        max-width: 920px;
+        margin: 0 auto 20px;
+        padding: 16px 20px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, rgba(127, 29, 29, 0.88), rgba(8, 46, 34, 0.94));
+        border: 2px solid var(--dorado-claro);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+        position: relative;
+        z-index: 4;
+    }
+    .barra-villancico.visible { display: flex; }
+
+    .cabecera-villancico {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 0.92rem;
+    }
+
+    .btn-mini-musica {
+        background: var(--dorado-claro);
+        color: #24090a;
+        border: none;
+        border-radius: 999px;
+        padding: 5px 14px;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        font-size: 0.78rem;
+        cursor: pointer;
+    }
+
+    .letra-villancico-fondo {
+        width: 100%;
+        max-width: 740px;
+        background: rgba(4, 24, 17, 0.72);
+        border: 1px solid rgba(253, 230, 138, 0.45);
+        border-radius: 14px;
+        padding: 12px 16px;
+        text-align: center;
+        font-size: 0.9rem;
+        line-height: 1.65;
+        color: var(--papel-crema);
+    }
+
+    /* LAYOUT PRINCIPAL */
+    .layout-escenario {
+        width: 100%;
+        max-width: 1260px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 330px;
+        gap: 24px;
+        align-items: start;
+        position: relative;
+        z-index: 2;
+    }
+
+    @media (max-width: 1020px) {
+        .layout-escenario { grid-template-columns: 1fr; }
+    }
+
+    .columna-principal {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    .container {
+        width: 100%;
+        background: linear-gradient(155deg, rgba(127, 29, 29, 0.42), rgba(13, 66, 49, 0.72) 55%, rgba(5, 32, 23, 0.88));
+        border: 2px solid var(--dorado-medio);
+        border-radius: 24px;
+        padding: 36px 26px;
+        text-align: center;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(212, 175, 55, 0.14);
+        position: relative;
+    }
+
+    .container::before {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        border: 1px solid rgba(253, 230, 138, 0.35);
+        border-radius: 18px;
+        pointer-events: none;
+    }
+
+    .badge-rojo {
+        display: inline-block;
+        background: linear-gradient(90deg, var(--rojo-intenso), #991b1b);
+        color: var(--dorado-claro);
+        border: 1px solid var(--dorado-medio);
+        padding: 5px 14px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    h1 {
+        font-family: 'Cinzel', serif;
+        font-size: clamp(2rem, 4.6vw, 3.3rem);
+        margin: 6px 0;
+        background: linear-gradient(90deg, var(--dorado-medio), var(--dorado-claro), var(--plata-claro), var(--dorado-claro), var(--dorado-medio));
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: brillo 4s linear infinite;
+    }
+
+    @keyframes brillo { to { background-position: 200% center; } }
+
+    .subtitulo { color: var(--plata-medio); margin: 0 0 22px; font-size: 0.98rem; }
+
+    /* CUENTA REGRESIVA */
+    .countdown {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        margin: 18px 0 28px;
+    }
+
+    .time-box {
+        background: linear-gradient(160deg, rgba(185, 28, 28, 0.75), rgba(69, 10, 10, 0.9));
+        border: 1px solid var(--dorado-medio);
+        border-radius: 14px;
+        padding: 13px 10px;
+        min-width: 78px;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .time-box span {
+        display: block;
+        font-family: 'Cinzel', serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--dorado-claro);
+    }
+
+    .time-box small {
+        color: var(--plata-claro);
+        font-size: 0.68rem;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+    }
+
+    /* ZONA INTERACTIVA: SOBRE + REGALO + BOLA DE NIEVE */
+    .grid-sorpresas {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 18px;
+        margin: 22px 0 12px;
+        align-items: stretch;
+    }
+
+    .tarjeta-accion {
+        background: rgba(5, 32, 23, 0.68);
+        border: 1px solid rgba(212, 175, 55, 0.45);
+        border-radius: 18px;
+        padding: 20px 14px;
+        min-height: 235px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .tarjeta-accion h3 { font-family: 'Cinzel', serif; color: var(--dorado-claro); margin: 0 0 6px; font-size: 1.05rem; }
+    .tarjeta-accion p.pista { color: var(--plata-medio); font-size: 0.8rem; margin: 0 0 14px; }
+
+    /* SOBRE ROJO */
+    .sobre-wrapper { cursor: pointer; padding: 6px; transition: transform 0.25s; }
+    .sobre-wrapper:hover { transform: translateY(-4px) scale(1.04); }
+    .sobre {
+        width: 132px;
+        height: 86px;
+        background: linear-gradient(145deg, var(--rojo-brillo), var(--rojo-intenso) 65%, var(--rojo-oscuro) 100%);
+        border: 2px solid var(--dorado-claro);
+        border-radius: 8px;
+        position: relative;
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55);
+        overflow: hidden;
+    }
+    .sobre::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        border-left: 65px solid transparent;
+        border-right: 65px solid transparent;
+        border-top: 47px solid #dc2626;
+        z-index: 2;
+    }
+    .sobre::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(45deg, rgba(127, 29, 29, 0.85) 25%, transparent 25%),
+            linear-gradient(-45deg, rgba(127, 29, 29, 0.85) 25%, transparent 25%);
+        background-position: bottom left, bottom right;
+        background-size: 100% 60%;
+        background-repeat: no-repeat;
+        z-index: 1;
+    }
+    .sello-dorado {
+        position: absolute;
+        top: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, #fffbeb, var(--dorado-claro) 55%, var(--dorado-oscuro) 100%);
+        border: 2px solid var(--plata-claro);
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.72rem;
+        color: var(--rojo-oscuro);
+        font-weight: 700;
+    }
+
+    /* REGALO ANIMADO */
+    .regalo { position: relative; width: 102px; height: 92px; cursor: pointer; transition: transform 0.2s; }
+    .regalo:hover:not(.agitando):not(.abierto) { transform: scale(1.06); }
+    .caja {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 70px;
+        background: linear-gradient(135deg, #1b6b50 0%, #0d3d2d 100%);
+        border: 2px solid var(--plata-medio);
+        border-radius: 4px 4px 8px 8px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+    }
+    .caja::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 18px;
+        height: 100%;
+        background: linear-gradient(90deg, var(--dorado-oscuro), var(--dorado-claro), var(--dorado-medio));
+    }
+    .tapa {
+        position: absolute;
+        top: 9px;
+        left: -5px;
+        width: 112px;
+        height: 22px;
+        background: linear-gradient(135deg, var(--rojo-brillo) 0%, var(--rojo-intenso) 100%);
+        border: 2px solid var(--dorado-claro);
+        border-radius: 5px;
+        z-index: 2;
+        transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s;
+    }
+    .tapa::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 18px;
+        height: 100%;
+        background: linear-gradient(90deg, var(--dorado-oscuro), var(--dorado-claro), var(--dorado-medio));
+    }
+    .lazo { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); width: 40px; height: 18px; }
+    .lazo::before, .lazo::after { content: ""; position: absolute; width: 20px; height: 16px; border: 4px solid var(--dorado-claro); border-radius: 50% 50% 0 50%; }
+    .lazo::before { left: -4px; transform: rotate(-18deg); }
+    .lazo::after { right: -4px; border-radius: 50% 50% 50% 0; transform: rotate(18deg); }
+
+    .agitando { animation: agitar 0.55s ease-in-out; }
+    @keyframes agitar {
+        0%, 100% { transform: rotate(0deg) scale(1); }
+        20% { transform: rotate(-12deg) scale(1.06); }
+        40% { transform: rotate(12deg) scale(1.08); }
+        60% { transform: rotate(-10deg) scale(1.08); }
+        80% { transform: rotate(8deg) scale(1.04); }
+    }
+    .regalo.abierto .tapa { transform: translateY(-75px) rotate(-25deg) translateX(-18px); opacity: 0; }
+
+    .btn-reabrir-libro {
+        margin-top: 8px;
+        background: linear-gradient(135deg, var(--dorado-medio), var(--dorado-oscuro));
+        color: #1c1008;
+        border: 1px solid var(--dorado-claro);
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        font-size: 0.74rem;
+        cursor: pointer;
+        display: none;
+    }
+    .btn-reabrir-libro.visible { display: inline-block; }
+
+    /* BOLA DE NIEVE CON MUÑECO DENTRO */
+    .snowglobe-btn { cursor: pointer; display: flex; flex-direction: column; align-items: center; user-select: none; }
+    .esfera-nieve {
+        width: 112px;
+        height: 112px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.55), rgba(186, 230, 253, 0.22) 60%, rgba(255, 255, 255, 0.12) 100%);
+        border: 2.5px solid rgba(255, 255, 255, 0.75);
+        box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.45), 0 8px 20px rgba(0, 0, 0, 0.45);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+    }
+    .suelo-nieve-esfera {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 24px;
+        background: linear-gradient(180deg, #ffffff, #cbd5e1);
+        border-radius: 0 0 56px 56px;
+        z-index: 1;
+    }
+    .muneco-nieve {
+        position: relative;
+        z-index: 2;
+        margin-bottom: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: 1.55rem;
+        line-height: 0.95;
+    }
+    .copo-interno {
+        position: absolute;
+        top: -12px;
+        color: #ffffff;
+        font-size: 0.72rem;
+        pointer-events: none;
+        z-index: 4;
+        opacity: 0;
+    }
+    .copo-interno.nevando { animation: caerDentroEsfera 1.6s linear forwards; }
+    @keyframes caerDentroEsfera {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(105px) rotate(220deg); opacity: 0; }
+    }
+    .peana-esfera {
+        width: 82px;
+        height: 16px;
+        margin-top: -3px;
+        background: linear-gradient(90deg, var(--rojo-oscuro), var(--rojo-intenso), var(--dorado-medio), var(--rojo-intenso), var(--rojo-oscuro));
+        border: 1.5px solid var(--dorado-claro);
+        border-radius: 4px 4px 10px 10px;
+        box-shadow: 0 5px 12px rgba(0, 0, 0, 0.5);
+    }
+    .estado-esfera { font-size: 0.74rem; color: var(--dorado-claro); margin-top: 6px; min-height: 18px; }
+
+    /* PANEL DERECHO: ÁRBOL DE NAVIDAD DECORABLE */
+    .panel-arbol {
+        background: linear-gradient(160deg, rgba(127, 29, 29, 0.45), rgba(8, 46, 34, 0.88));
+        border: 2px solid var(--dorado-medio);
+        border-radius: 22px;
+        padding: 20px 16px;
+        text-align: center;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+        position: sticky;
+        top: 105px;
+    }
+
+    @media (max-width: 1020px) {
+        .panel-arbol { position: static; max-width: 440px; margin: 0 auto; width: 100%; }
+    }
+
+    .panel-arbol h2 { font-family: 'Cinzel', serif; color: var(--dorado-claro); font-size: 1.22rem; margin: 0 0 6px; }
+    .aviso-decorar { font-size: 0.8rem; color: var(--plata-medio); margin: 0 0 12px; line-height: 1.4; }
+    .aviso-decorar strong { color: var(--dorado-claro); }
+
+    .controles-arbol { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .fila-colores { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; font-size: 0.78rem; color: var(--plata-medio); }
+
+    .swatch-color {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        cursor: pointer;
+        transition: transform 0.2s, border-color 0.2s;
+    }
+    .swatch-color.activo { border-color: #ffffff; transform: scale(1.18); box-shadow: 0 0 10px rgba(255, 255, 255, 0.75); }
+    .swatch-color.c-rojo { background: radial-gradient(circle at 30% 30%, #ff6b6b, #b91c1c); }
+    .swatch-color.c-dorado { background: radial-gradient(circle at 30% 30%, #fffbeb, #d4af37); }
+    .swatch-color.c-plata { background: radial-gradient(circle at 30% 30%, #ffffff, #94a3b8); }
+    .swatch-color.c-verde { background: radial-gradient(circle at 30% 30%, #34d399, #047857); }
+
+    .botones-arbol-fila { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+    .btn-arbol {
+        padding: 7px 12px;
+        border-radius: 10px;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        font-size: 0.76rem;
+        cursor: pointer;
+        border: 1px solid var(--dorado-medio);
+        transition: transform 0.2s, background 0.2s;
+    }
+    .btn-arbol:hover { transform: scale(1.03); }
+    .btn-arbol-luces { background: rgba(15, 23, 42, 0.75); color: var(--plata-medio); border-color: var(--plata-medio); }
+    .btn-arbol-luces.encendidas { background: linear-gradient(135deg, var(--dorado-claro), var(--dorado-medio)); color: #1f1006; border-color: #ffffff; }
+    .btn-arbol-borrar { background: linear-gradient(135deg, var(--rojo-intenso), #7f1d1d); color: var(--dorado-claro); }
+
+    /* ESCENA DEL ÁRBOL */
+    .escena-arbol {
+        position: relative;
+        width: 250px;
+        height: 295px;
+        margin: 0 auto;
+        cursor: crosshair;
+        user-select: none;
+    }
+
+    .estrella-copa {
+        position: absolute;
+        top: 2px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 2.1rem;
+        color: var(--dorado-claro);
+        text-shadow: 0 0 18px rgba(253, 230, 138, 0.95);
+        z-index: 6;
+        pointer-events: none;
+    }
+
+    .copa-arbol {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-left: solid transparent;
+        border-right: solid transparent;
+        border-bottom: solid #0f5c43;
+        filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+        pointer-events: none;
+    }
+
+    .copa-1 { top: 32px; border-left-width: 58px; border-right-width: 58px; border-bottom-width: 82px; border-bottom-color: #157354; z-index: 4; }
+    .copa-2 { top: 84px; border-left-width: 84px; border-right-width: 84px; border-bottom-width: 98px; border-bottom-color: #115e45; z-index: 3; }
+    .copa-3 { top: 146px; border-left-width: 112px; border-right-width: 112px; border-bottom-width: 112px; border-bottom-color: #0b4734; z-index: 2; }
+
+    .tronco-arbol {
+        position: absolute;
+        bottom: 6px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px;
+        height: 32px;
+        background: linear-gradient(90deg, #451a03, #78350f, #451a03);
+        border-radius: 0 0 6px 6px;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    .adorno-bola {
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 7;
+        pointer-events: none;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+    }
+    .adorno-bola.rojo { background: radial-gradient(circle at 30% 30%, #ff8a8a, #dc2626); }
+    .adorno-bola.dorado { background: radial-gradient(circle at 30% 30%, #fffbeb, #eab308); }
+    .adorno-bola.plata { background: radial-gradient(circle at 30% 30%, #ffffff, #cbd5e1); }
+    .adorno-bola.verde { background: radial-gradient(circle at 30% 30%, #6ee7b7, #059669); }
+
+    .luz-arbol {
+        position: absolute;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 8;
+        pointer-events: none;
+        background: rgba(255, 255, 255, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        opacity: 0.35;
+        transition: opacity 0.25s, box-shadow 0.25s, transform 0.25s;
+    }
+
+    .escena-arbol.luces-on .luz-arbol {
+        opacity: 1;
+        animation: parpadeoLuzArbol 0.95s infinite alternate ease-in-out;
+    }
+
+    .escena-arbol.luces-on .luz-arbol.luz-dorada {
+        background: #fef08a;
+        box-shadow: 0 0 14px 4px rgba(253, 224, 71, 0.95);
+    }
+    .escena-arbol.luces-on .luz-arbol.luz-roja {
+        background: #fca5a5;
+        box-shadow: 0 0 14px 4px rgba(248, 113, 113, 0.95);
+        animation-delay: 0.35s;
+    }
+    .escena-arbol.luces-on .luz-arbol.luz-plata {
+        background: #ffffff;
+        box-shadow: 0 0 14px 4px rgba(255, 255, 255, 0.95);
+        animation-delay: 0.65s;
+    }
+
+    @keyframes parpadeoLuzArbol {
+        0% { transform: translate(-50%, -50%) scale(0.8); filter: brightness(0.85); }
+        100% { transform: translate(-50%, -50%) scale(1.28); filter: brightness(1.3); }
+    }
+
+    /* SECCIÓN INFERIOR: TARJETAS DE PLATOS TÍPICOS Y PLANES */
+    .seccion-tradiciones { width: 100%; margin-top: 42px; }
+    .titulo-seccion { text-align: center; margin-bottom: 24px; }
+    .titulo-seccion h2 { font-family: 'Cinzel', serif; font-size: clamp(1.5rem, 3.5vw, 2.2rem); color: var(--dorado-claro); margin: 0 0 6px; text-shadow: 0 0 14px rgba(185, 28, 28, 0.7); }
+    .titulo-seccion p { color: var(--plata-medio); margin: 0; font-size: 0.92rem; }
+
+    .grid-tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+
+    .tarjeta-tradicion {
+        background: linear-gradient(150deg, rgba(153, 27, 27, 0.45), rgba(13, 66, 49, 0.75) 55%, rgba(5, 32, 23, 0.9));
+        border: 1.5px solid rgba(212, 175, 55, 0.55);
+        border-radius: 18px;
+        padding: 20px 18px;
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+        transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .tarjeta-tradicion.tarjeta-villancicos {
+        cursor: pointer;
+        border-color: var(--dorado-claro);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45), 0 0 14px rgba(253, 230, 138, 0.22);
+    }
+
+    .tarjeta-tradicion::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--rojo-brillo), var(--dorado-claro), var(--plata-claro));
+    }
+
+    .tarjeta-tradicion:hover { transform: translateY(-5px); border-color: var(--dorado-claro); }
+    .icono-tarjeta { font-size: 2.1rem; margin-bottom: 8px; display: inline-block; }
+
+    .etiqueta-tipo {
+        display: inline-block;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        font-weight: 700;
+        color: var(--dorado-claro);
+        background: rgba(185, 28, 28, 0.6);
+        border: 1px solid rgba(253, 230, 138, 0.4);
+        padding: 3px 10px;
+        border-radius: 999px;
+        margin-bottom: 8px;
+    }
+
+    .tarjeta-tradicion h3 { font-family: 'Cinzel', serif; color: var(--plata-claro); margin: 4px 0 8px; font-size: 1.12rem; }
+    .tarjeta-tradicion p { color: var(--plata-medio); font-size: 0.88rem; line-height: 1.5; margin: 0; }
+    .aviso-pinchar-villancico { margin-top: 10px; font-size: 0.78rem; font-weight: 700; color: var(--dorado-claro); }
+
+    /* PIE DE PÁGINA DESTACADO: 1º DE ASIR Y AUTORES MÁS GRANDES */
+    .pie-creditos {
+        width: 100%;
+        max-width: 1260px;
+        margin: 48px auto 0;
+        padding: 30px 26px;
+        border-radius: 22px;
+        background: linear-gradient(125deg, rgba(153, 27, 27, 0.82), rgba(8, 46, 34, 0.92) 50%, rgba(153, 27, 27, 0.82));
+        border: 2.5px solid var(--dorado-claro);
+        text-align: center;
+        position: relative;
+        z-index: 2;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 24px rgba(253, 230, 138, 0.25);
+    }
+
+    .pie-creditos .saludo-asir {
+        font-family: 'Cinzel', serif;
+        font-size: clamp(1.45rem, 3.4vw, 2.25rem);
+        font-weight: 800;
+        line-height: 1.3;
+        color: var(--dorado-claro);
+        text-shadow: 0 0 16px rgba(253, 230, 138, 0.45), 0 2px 6px rgba(0, 0, 0, 0.7);
+        margin: 0 0 12px;
+    }
+
+    .pie-creditos .autores {
+        margin: 0;
+        font-size: clamp(1.1rem, 2.4vw, 1.55rem);
+        font-weight: 600;
+        color: var(--plata-claro);
+    }
+
+    .pie-creditos .autores strong {
+        color: var(--dorado-claro);
+        font-weight: 800;
+    }
+
+    /* MODALES */
+    .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(5px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 60;
+    }
+    .modal-backdrop.activo { display: flex; }
+
+    .modal-caja {
+        width: 100%;
+        max-width: 510px;
+        background: linear-gradient(155deg, #2a080a, #082e22);
+        border: 2px solid var(--dorado-claro);
+        border-radius: 20px;
+        padding: 26px 22px;
+        text-align: center;
+        position: relative;
+        box-shadow: 0 0 40px rgba(212, 175, 55, 0.45);
+        animation: aparecerModal 0.32s ease-out;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    @keyframes aparecerModal {
+        from { opacity: 0; transform: scale(0.92) translateY(12px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .btn-x {
+        position: absolute;
+        top: 12px;
+        right: 14px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid var(--plata-medio);
+        color: var(--plata-claro);
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .lista-villancicos { display: flex; flex-direction: column; gap: 9px; margin: 16px 0 10px; text-align: left; }
+
+    .item-villancico {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: rgba(5, 32, 23, 0.85);
+        border: 1px solid rgba(212, 175, 55, 0.45);
+        color: var(--plata-claro);
+        cursor: pointer;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.88rem;
+        transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .item-villancico:hover { transform: translateX(3px); border-color: var(--dorado-claro); background: rgba(185, 28, 28, 0.45); }
+    .item-villancico.seleccionado { border-color: var(--dorado-claro); background: linear-gradient(90deg, rgba(185, 28, 28, 0.7), rgba(13, 66, 49, 0.9)); font-weight: 700; }
+    .badge-fondo { font-size: 0.7rem; background: var(--dorado-claro); color: #1f0a0b; padding: 2px 8px; border-radius: 999px; font-weight: 700; white-space: nowrap; }
+
+    /* LIBRO DE 4 PÁGINAS */
+    .libro-3d {
+        width: 100%;
+        max-width: 560px;
+        background: linear-gradient(145deg, #8b1418, #4a080a);
+        border: 3px solid var(--dorado-claro);
+        border-radius: 18px 24px 24px 18px;
+        padding: 16px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 28px rgba(212, 175, 55, 0.4);
+        position: relative;
+        animation: abrirLibro 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes abrirLibro {
+        0% { opacity: 0; transform: perspective(1000px) rotateY(-60deg) scale(0.82); }
+        100% { opacity: 1; transform: perspective(1000px) rotateY(0deg) scale(1); }
+    }
+    .hoja-libro {
+        background: linear-gradient(180deg, var(--papel-crema) 0%, var(--papel-sombra) 100%);
+        color: var(--tinta-oscura);
+        border-radius: 8px 16px 16px 8px;
+        border-left: 10px solid #a17c1a;
+        box-shadow: inset 12px 0 18px -10px rgba(0, 0, 0, 0.25);
+        padding: 24px 22px;
+        min-height: 325px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .pagina-contenido { animation: pasarPagina 0.32s ease; }
+    @keyframes pasarPagina { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    .num-pagina-top { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--rojo-intenso); font-weight: 700; margin-bottom: 6px; }
+    .titulo-pagina-libro { font-family: 'Great Vibes', cursive; font-size: 2.45rem; color: var(--rojo-intenso); margin: 0 0 10px; line-height: 1.15; }
+    .titulo-pagina-serif { font-family: 'Cinzel', serif; font-size: 1.4rem; color: #0b3b2c; margin: 0 0 12px; }
+    .texto-pagina { font-size: 0.92rem; line-height: 1.58; color: var(--tinta-oscura); margin: 0 0 10px; }
+    .lista-libro { text-align: left; margin: 8px 0 12px; padding-left: 20px; font-size: 0.88rem; line-height: 1.5; }
+    .controles-libro { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 10px; border-top: 1px dashed rgba(146, 111, 16, 0.45); }
+    .btn-pag { background: linear-gradient(135deg, #0d4231, #052017); color: var(--dorado-claro); border: 1px solid var(--dorado-medio); padding: 7px 13px; border-radius: 10px; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.8rem; cursor: pointer; }
+    .btn-pag:disabled { opacity: 0.38; cursor: not-allowed; }
+    .indicador-pag { font-size: 0.78rem; font-weight: 700; color: #5c3d0c; }
+
+    /* FORMULARIO SOBRE + PAPÁ NOEL */
+    .campo-form { text-align: left; margin: 12px 0; }
+    .campo-form label { display: block; font-size: 0.84rem; color: var(--plata-medio); margin-bottom: 5px; }
+    .campo-form input, .campo-form textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--dorado-medio); background: rgba(4, 20, 15, 0.85); color: var(--plata-claro); font-family: 'Montserrat', sans-serif; font-size: 0.9rem; }
+    .campo-form textarea { min-height: 80px; resize: vertical; }
+    .btn-enviar { width: 100%; margin-top: 8px; padding: 11px; border: none; border-radius: 12px; background: linear-gradient(90deg, var(--rojo-intenso), var(--dorado-medio), var(--rojo-intenso)); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
+    .escena-santa { display: none; padding-top: 6px; }
+    .escena-santa.visible { display: block; }
+    .pista-santa { position: relative; height: 104px; margin: 10px auto 12px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(253, 230, 138, 0.12)); border-bottom: 2px dashed rgba(253, 230, 138, 0.5); border-radius: 12px; overflow: hidden; }
+    .santa-mensajero { position: absolute; bottom: 8px; left: -75px; font-size: 2.9rem; display: flex; align-items: center; gap: 2px; animation: santaLlevaCarta 3.2s ease-in-out forwards; }
+    .carta-volando { font-size: 1.45rem; animation: reboteCarta 0.6s infinite alternate; }
+    @keyframes santaLlevaCarta { 0% { left: -80px; transform: translateY(0); } 50% { left: 42%; transform: translateY(-10px); } 100% { left: 54%; transform: translateY(0); } }
+    @keyframes reboteCarta { 0% { transform: rotate(-10deg) translateY(0); } 100% { transform: rotate(12deg) translateY(-5px); } }
+    .resumen-deseo { background: rgba(255, 250, 235, 0.1); border: 1px solid var(--dorado-claro); border-radius: 12px; padding: 12px; margin: 10px 0 16px; text-align: left; }
+    .resumen-deseo strong { color: var(--dorado-claro); }
+
+    /* NIEVE, NOTAS MUSICALES Y CONFETI */
+    .nieve { position: fixed; top: -5vh; pointer-events: none; z-index: 1; animation: caer linear infinite; }
+    @keyframes caer { to { transform: translateY(108vh) rotate(360deg); } }
+
+    .nota-flotante {
+        position: fixed;
+        bottom: -24px;
+        color: rgba(253, 230, 138, 0.65);
+        font-size: 1.25rem;
+        pointer-events: none;
+        z-index: 1;
+        animation: subirNota 6.5s linear forwards;
+    }
+    @keyframes subirNota {
+        0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+        15% { opacity: 0.8; }
+        85% { opacity: 0.65; }
+        100% { transform: translateY(-105vh) translateX(25px) rotate(18deg); opacity: 0; }
+    }
+
+    .confeti { position: fixed; width: 10px; height: 10px; pointer-events: none; z-index: 80; border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<audio id="reproductor-villancico" loop preload="none"></audio>
+
+<!-- TIRA SUPERIOR DE BOLAS DE NAVIDAD -->
+<div class="zona-bolas">
+    <div class="cable-bolas"></div>
+    <ul class="tira-bolas" id="tira-bolas"></ul>
+    <div class="control-bolas">
+        <button class="btn-bolas" id="btn-luces-bolas" onclick="toggleBolas()">
+            ✨ Dale aquí para mover las bolas y encenderlas como luces
+        </button>
+    </div>
+</div>
+
+<!-- PANEL DE VILLANCICO CON LETRA DE FONDO -->
+<div class="barra-villancico" id="barra-villancico">
+    <div class="cabecera-villancico">
+        <span>🎵 Villancico de fondo: <strong id="nombre-villancico-activo"></strong></span>
+        <button class="btn-mini-musica" id="btn-pausar-villancico" onclick="alternarReproduccionVillancico()">⏸ Pausar</button>
+        <button class="btn-mini-musica" onclick="abrirModalVillancicos()">Cambiar villancico</button>
+    </div>
+    <div class="letra-villancico-fondo" id="letra-villancico-activo"></div>
+</div>
+
+<!-- ESCENARIO PRINCIPAL -->
+<div class="layout-escenario">
+    <div class="columna-principal">
+        <main class="container">
+            <span class="badge-rojo">✨ 1º de ASIR · Navidad y Año Nuevo 2027 ✨</span>
+            <h1>¡Feliz Navidad!</h1>
+            <p class="subtitulo">Cuenta atrás para Navidad, sorpresas interactivas y planes para compartir</p>
+
+            <div class="countdown">
+                <div class="time-box"><span id="dias">0</span><small>Días</small></div>
+                <div class="time-box"><span id="horas">0</span><small>Horas</small></div>
+                <div class="time-box"><span id="minutos">0</span><small>Minutos</small></div>
+                <div class="time-box"><span id="segundos">0</span><small>Segundos</small></div>
+            </div>
+
+            <div class="grid-sorpresas">
+                <!-- SOBRE -->
+                <div class="tarjeta-accion">
+                    <div>
+                        <h3>✉️ Sobre de deseos</h3>
+                        <p class="pista">Pincha para escribir tu nombre y deseo</p>
+                    </div>
+                    <div class="sobre-wrapper" onclick="abrirModalSobre()" title="Abrir sobre">
+                        <div class="sobre">
+                            <div class="sello-dorado">★</div>
+                        </div>
+                    </div>
+                    <div style="font-size:0.72rem; color:var(--plata-medio);">Papá Noel llevará tu carta</div>
+                </div>
+
+                <!-- REGALO -> LIBRO DE 4 PÁGINAS -->
+                <div class="tarjeta-accion">
+                    <div>
+                        <h3>🎁 Regalo-Libro</h3>
+                        <p class="pista">Pincha para abrir un libro de 4 páginas</p>
+                    </div>
+                    <div class="regalo" id="regalo-btn" onclick="abrirRegaloYAbrirLibro()" title="Abrir regalo">
+                        <div class="tapa"><div class="lazo"></div></div>
+                        <div class="caja"></div>
+                    </div>
+                    <button class="btn-reabrir-libro" id="btn-reabrir-libro" onclick="abrirLibro(0)">📖 Leer libro</button>
+                </div>
+
+                <!-- BOLA DE NIEVE CON MUÑECO DENTRO -->
+                <div class="tarjeta-accion">
+                    <div>
+                        <h3>☃️ Bola de nieve</h3>
+                        <p class="pista">Pincha para agitarla y que nieve dentro</p>
+                    </div>
+                    <div class="snowglobe-btn" id="snowglobe-btn" onclick="agitarBolaNieve()" title="Agitar bola de nieve">
+                        <div class="esfera-nieve" id="esfera-nieve">
+                            <div class="muneco-nieve">
+                                <span>🎩</span>
+                                <span>⛄</span>
+                            </div>
+                            <div class="suelo-nieve-esfera"></div>
+                        </div>
+                        <div class="peana-esfera"></div>
+                    </div>
+                    <div class="estado-esfera" id="estado-esfera">¡Haz clic para agitar!</div>
+                </div>
+            </div>
+
+            <p style="margin: 18px 0 0; font-size: 0.85rem; color: var(--dorado-claro);">
+                ↓ Baja para ver platos típicos y planes (pincha en Villancicos para elegir fondo con letra) ↓
+            </p>
+        </main>
+
+        <!-- TARJETAS INFERIORES: SABORES Y PLANES -->
+        <section class="seccion-tradiciones" id="tradiciones">
+            <div class="titulo-seccion">
+                <h2>Sabores y Planes Navideños</h2>
+                <p>Platos típicos de estas fechas y planes para disfrutar en familia y con amigos</p>
+            </div>
+
+            <div class="grid-tarjetas">
+                <article class="tarjeta-tradicion">
+                    <div class="icono-tarjeta">🍲</div>
+                    <span class="etiqueta-tipo">Plato típico</span>
+                    <h3>Asado al horno y sopa navideña</h3>
+                    <p>El sabor tradicional de la mesa familiar, con entrantes compartidos y platos calientes que reúnen a todos.</p>
+                </article>
+
+                <article class="tarjeta-tradicion">
+                    <div class="icono-tarjeta">🍬</div>
+                    <span class="etiqueta-tipo">Dulces típicos</span>
+                    <h3>Turrones, mazapanes y polvorones</h3>
+                    <p>La sobremesa dulce con variedad de turrones, polvorones y mazapanes para acompañar el café y las charlas.</p>
+                </article>
+
+                <article class="tarjeta-tradicion">
+                    <div class="icono-tarjeta">🥂</div>
+                    <span class="etiqueta-tipo">Nochevieja</span>
+                    <h3>Las doce uvas y brindis de 2027</h3>
+                    <p>Despedir el año contando las campanadas, brindar con copas doradas y pedir buenos deseos para lo que viene.</p>
+                </article>
+
+                <article class="tarjeta-tradicion tarjeta-villancicos" onclick="abrirModalVillancicos()" title="Ver listado de villancicos">
+                    <div class="icono-tarjeta">🎶</div>
+                    <span class="etiqueta-tipo">Música y letra · ¡Pincha aquí!</span>
+                    <h3>Tarde de villancicos</h3>
+                    <p>Elige un villancico típico para dejarlo de fondo con su letra visible y cantar en grupo.</p>
+                    <div class="aviso-pinchar-villancico">🎵 Clic para ver villancicos con letra →</div>
+                </article>
+
+                <article class="tarjeta-tradicion">
+                    <div class="icono-tarjeta">🎲</div>
+                    <span class="etiqueta-tipo">Plan con amigos</span>
+                    <h3>Juegos de mesa y risas</h3>
+                    <p>Reunirse con amigos con juegos de mesa, música y picoteo para pasar tardes divertidas y sin prisas.</p>
+                </article>
+
+                <article class="tarjeta-tradicion">
+                    <div class="icono-tarjeta">✨</div>
+                    <span class="etiqueta-tipo">Plan en familia</span>
+                    <h3>Paseo por las luces navideñas</h3>
+                    <p>Salir a caminar entre luces rojas, doradas y plateadas, tomar algo caliente y guardar fotos del recuerdo.</p>
+                </article>
+            </div>
+        </section>
+    </div>
+
+    <!-- ÁRBOL DE NAVIDAD DECORABLE A LA DERECHA -->
+    <aside class="panel-arbol" id="panel-arbol">
+        <h2>🎄 Tu Árbol Navideño</h2>
+        <p class="aviso-decorar">
+            Empieza con una <strong>decoración predeterminada</strong>. Al borrarla se quitan las bolas y adornos, pero <strong>las luces se quedan</strong>.
+        </p>
+
+        <div class="controles-arbol">
+            <div class="fila-colores">
+                <span>Color bola:</span>
+                <button type="button" class="swatch-color c-rojo activo" data-color="rojo" onclick="seleccionarColorBola('rojo', this)" title="Rojo"></button>
+                <button type="button" class="swatch-color c-dorado" data-color="dorado" onclick="seleccionarColorBola('dorado', this)" title="Dorado"></button>
+                <button type="button" class="swatch-color c-plata" data-color="plata" onclick="seleccionarColorBola('plata', this)" title="Plateado"></button>
+                <button type="button" class="swatch-color c-verde" data-color="verde" onclick="seleccionarColorBola('verde', this)" title="Verde"></button>
+            </div>
+
+            <div class="botones-arbol-fila">
+                <button type="button" class="btn-arbol btn-arbol-luces encendidas" id="btn-luces-arbol" onclick="toggleLucesArbol()">
+                    💡 Luces: ON
+                </button>
+                <button type="button" class="btn-arbol btn-arbol-borrar" onclick="borrarDecoracionArbol()">
+                    🗑️ Borrar decoración
+                </button>
+            </div>
+        </div>
+
+        <div class="escena-arbol luces-on" id="escena-arbol" onclick="colocarBolaEnArbol(event)" title="Haz clic para poner una bola">
+            <div class="estrella-copa">★</div>
+            <div class="copa-arbol copa-1"></div>
+            <div class="copa-arbol copa-2"></div>
+            <div class="copa-arbol copa-3"></div>
+            <div class="tronco-arbol"></div>
+            <div id="contenedor-luces-arbol"></div>
+            <div id="contenedor-adornos-arbol"></div>
+        </div>
+        <p style="font-size:0.74rem; color:var(--dorado-claro); margin:10px 0 0;">
+            Tip: Haz clic sobre las ramas verdes para añadir bolas.
+        </p>
+    </aside>
+</div>
+
+<!-- PIE CON SALUDO DE 1º DE ASIR Y AUTORES DESTACADOS -->
+<footer class="pie-creditos">
+    <p class="saludo-asir">🎄 ¡Los alumnos de 1º de ASIR os desean ¡Feliz Navidad y Próspero Año Nuevo 2027! ✨</p>
+    <p class="autores">Autores de la página: <strong>Luna Pesquera Rodrigo</strong> e <strong>Ian Patrick</strong></p>
+</footer>
+
+<!-- MODAL: LISTADO DE VILLANCICOS TÍPICOS -->
+<div class="modal-backdrop" id="modal-villancicos">
+    <div class="modal-caja">
+        <button class="btn-x" onclick="cerrarModalVillancicos()" title="Cerrar">✕</button>
+        <h2 style="font-family:'Cinzel',serif; color:var(--dorado-claro); margin:0 0 6px;">🎶 Villancicos Típicos</h2>
+        <p style="color:var(--plata-medio); font-size:0.86rem; margin:0;">
+            Selecciona un villancico para dejarlo de fondo con su letra:
+        </p>
+        <div class="lista-villancicos" id="lista-villancicos"></div>
+    </div>
+</div>
+
+<!-- MODAL: LIBRO DE 4 PÁGINAS AL ABRIR EL REGALO -->
+<div class="modal-backdrop" id="libro-backdrop">
+    <div class="libro-3d">
+        <button class="btn-x" onclick="cerrarLibro()" title="Cerrar libro">✕</button>
+        <div class="hoja-libro">
+            <div class="pagina-contenido" id="contenido-pagina-libro"></div>
+            <div class="controles-libro">
+                <button class="btn-pag" id="btn-pag-anterior" onclick="cambiarPagina(-1)">← Anterior</button>
+                <span class="indicador-pag" id="indicador-pagina">Página 1 de 4</span>
+                <button class="btn-pag" id="btn-pag-siguiente" onclick="cambiarPagina(1)">Siguiente →</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: FORMULARIO DE DESEO + PAPÁ NOEL -->
+<div class="modal-backdrop" id="modal-sobre">
+    <div class="modal-caja">
+        <button class="btn-x" onclick="cerrarModalSobre()" title="Cerrar">✕</button>
+
+        <div id="paso-formulario">
+            <h2 style="font-family:'Cinzel',serif; color:var(--dorado-claro); margin:0 0 6px;">✉️ Tu Carta de Navidad</h2>
+            <p style="color:var(--plata-medio); font-size:0.88rem; margin:0 0 10px;">
+                Escribe tu nombre y tu deseo de Navidad:
+            </p>
+            <form onsubmit="enviarDeseo(event)">
+                <div class="campo-form">
+                    <label for="nombre-usuario">Tu nombre</label>
+                    <input type="text" id="nombre-usuario" placeholder="Ej: Luna" required>
+                </div>
+                <div class="campo-form">
+                    <label for="deseo-usuario">¿Cuál es tu deseo de Navidad?</label>
+                    <textarea id="deseo-usuario" placeholder="Ej: Mucha salud, aprobar todo en 1º de ASIR y pasar unas fiestas geniales..." required></textarea>
+                </div>
+                <button type="submit" class="btn-enviar">🎅 Enviar carta a Papá Noel</button>
+            </form>
+        </div>
+
+        <div class="escena-santa" id="escena-santa">
+            <h2 style="font-family:'Cinzel',serif; color:var(--dorado-claro); margin:0 0 6px;">¡Carta en camino!</h2>
+            <div class="pista-santa">
+                <div class="santa-mensajero" id="santa-animado">
+                    <span>🎅</span>
+                    <span class="carta-volando">✉️</span>
+                </div>
+            </div>
+            <div class="resumen-deseo" id="resumen-carta"></div>
+            <button class="btn-enviar" onclick="cerrarModalSobre()">¡Qué ilusión! Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 1. Tira superior de bolas de Navidad
+    const tiraBolas = document.getElementById('tira-bolas');
+    const coloresBolas = ['rojo', 'dorado', 'plata', 'verde'];
+    const totalBolas = window.innerWidth < 600 ? 10 : 18;
+
+    for (let i = 0; i < totalBolas; i++) {
+        const li = document.createElement('li');
+        li.classList.add('bola-item');
+
+        const hilo = document.createElement('div');
+        hilo.classList.add('hilo-bola');
+
+        const casquillo = document.createElement('div');
+        casquillo.classList.add('casquillo');
+
+        const bola = document.createElement('div');
+        bola.classList.add('bola', coloresBolas[i % coloresBolas.length]);
+
+        li.appendChild(hilo);
+        li.appendChild(casquillo);
+        li.appendChild(bola);
+        tiraBolas.appendChild(li);
+    }
+
+    let bolasActivas = false;
+    function toggleBolas() {
+        bolasActivas = !bolasActivas;
+        const boton = document.getElementById('btn-luces-bolas');
+        if (bolasActivas) {
+            tiraBolas.classList.add('moviendo', 'luces-activas');
+            boton.classList.add('encendido');
+            boton.textContent = '🎄 ¡Bolas encendidas y moviéndose! (Pulsa para parar)';
+        } else {
+            tiraBolas.classList.remove('moviendo', 'luces-activas');
+            boton.classList.remove('encendido');
+            boton.textContent = '✨ Dale aquí para mover las bolas y encenderlas como luces';
+        }
+    }
+
+    // 2. Cuenta regresiva hacia Navidad
+    function updateCountdown() {
+        const ahora = new Date();
+        const navidad = new Date(ahora.getFullYear(), 11, 25);
+        if (ahora > navidad) navidad.setFullYear(navidad.getFullYear() + 1);
+        const diff = navidad - ahora;
+
+        document.getElementById('dias').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById('horas').innerText = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+        document.getElementById('minutos').innerText = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+        document.getElementById('segundos').innerText = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0');
+    }
+
+    // 3. Bola de nieve con muñeco dentro
+    let agitandoEsfera = false;
+    function agitarBolaNieve() {
+        if (agitandoEsfera) return;
+        agitandoEsfera = true;
+
+        const btn = document.getElementById('snowglobe-btn');
+        const esfera = document.getElementById('esfera-nieve');
+        const estado = document.getElementById('estado-esfera');
+
+        btn.classList.add('agitando');
+        estado.textContent = '❄️ ¡Agitando y nevando dentro!';
+
+        for (let i = 0; i < 22; i++) {
+            const copo = document.createElement('span');
+            copo.classList.add('copo-interno', 'nevando');
+            copo.textContent = i % 3 === 0 ? '✦' : '❄';
+            copo.style.left = (Math.random() * 82 + 8) + '%';
+            copo.style.animationDelay = (Math.random() * 0.45) + 's';
+            esfera.appendChild(copo);
+            setTimeout(() => copo.remove(), 2100);
+        }
+
+        setTimeout(() => {
+            btn.classList.remove('agitando');
+            estado.textContent = '⛄ ¡Qué nevada! Pincha otra vez';
+            agitandoEsfera = false;
+        }, 560);
+    }
+
+    // 4. Árbol de Navidad decorable (luces en contenedor propio para que NO se borren al borrar adornos)
+    let colorBolaSeleccionado = 'rojo';
+    let lucesArbolEncendidas = true;
+    const contenedorAdornos = document.getElementById('contenedor-adornos-arbol');
+    const contenedorLuces = document.getElementById('contenedor-luces-arbol');
+    const escenaArbol = document.getElementById('escena-arbol');
+
+    const bolasPredeterminadas = [
+        { color: 'dorado', x: 50, y: 24 },
+        { color: 'rojo', x: 38, y: 40 },
+        { color: 'plata', x: 62, y: 40 },
+        { color: 'rojo', x: 31, y: 58 },
+        { color: 'dorado', x: 50, y: 56 },
+        { color: 'rojo', x: 69, y: 58 },
+        { color: 'plata', x: 24, y: 76 },
+        { color: 'rojo', x: 44, y: 74 },
+        { color: 'dorado', x: 62, y: 75 },
+        { color: 'rojo', x: 78, y: 77 }
+    ];
+
+    const lucesPredeterminadas = [
+        { tono: 'luz-dorada', x: 45, y: 19 },
+        { tono: 'luz-roja', x: 55, y: 31 },
+        { tono: 'luz-plata', x: 36, y: 49 },
+        { tono: 'luz-dorada', x: 58, y: 49 },
+        { tono: 'luz-roja', x: 28, y: 67 },
+        { tono: 'luz-plata', x: 52, y: 66 },
+        { tono: 'luz-dorada', x: 72, y: 68 },
+        { tono: 'luz-roja', x: 36, y: 83 },
+        { tono: 'luz-plata', x: 68, y: 84 }
+    ];
+
+    function inicializarLucesArbol() {
+        contenedorLuces.innerHTML = '';
+        lucesPredeterminadas.forEach(luz => {
+            const div = document.createElement('div');
+            div.classList.add('luz-arbol', luz.tono);
+            div.style.left = luz.x + '%';
+            div.style.top = luz.y + '%';
+            contenedorLuces.appendChild(div);
+        });
+    }
+
+    function cargarBolasPredeterminadas() {
+        contenedorAdornos.innerHTML = '';
+        bolasPredeterminadas.forEach(b => crearAdornoBola(b.x, b.y, b.color));
+    }
+
+    function crearAdornoBola(pctX, pctY, color) {
+        const bola = document.createElement('div');
+        bola.classList.add('adorno-bola', color);
+        bola.style.left = pctX + '%';
+        bola.style.top = pctY + '%';
+        contenedorAdornos.appendChild(bola);
+    }
+
+    function seleccionarColorBola(color, botonEl) {
+        colorBolaSeleccionado = color;
+        document.querySelectorAll('.swatch-color').forEach(el => el.classList.remove('activo'));
+        botonEl.classList.add('activo');
+    }
+
+    function colocarBolaEnArbol(event) {
+        const rect = escenaArbol.getBoundingClientRect();
+        const xPx = event.clientX - rect.left;
+        const yPx = event.clientY - rect.top;
+        const pctX = (xPx / rect.width) * 100;
+        const pctY = (yPx / rect.height) * 100;
+
+        if (pctY < 10 || pctY > 89) return;
+        crearAdornoBola(pctX, pctY, colorBolaSeleccionado);
+    }
+
+    function toggleLucesArbol() {
+        lucesArbolEncendidas = !lucesArbolEncendidas;
+        const btn = document.getElementById('btn-luces-arbol');
+        if (lucesArbolEncendidas) {
+            escenaArbol.classList.add('luces-on');
+            btn.classList.add('encendidas');
+            btn.textContent = '💡 Luces: ON';
+        } else {
+            escenaArbol.classList.remove('luces-on');
+            btn.classList.remove('encendido');
+            btn.textContent = '💡 Luces: OFF';
+        }
+    }
+
+    // Borra solo las bolas y adornos, conservando las luces del árbol
+    function borrarDecoracionArbol() {
+        contenedorAdornos.innerHTML = '';
+    }
+
+    // 5. Villancicos típicos con letra de fondo
+    const villancicos = [
+        {
+            id: 'campana',
+            titulo: 'Campana sobre campana',
+            letra: 'Repican las campanas anunciando la fiesta,<br>luces en las ventanas y alegría en la cuesta.<br>Camino de Belén suena la canción,<br>Navidad en el alma y paz en el corazón.',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/3/39/Campana_sobre_campana.ogg/Campana_sobre_campana.ogg.mp3',
+            notas: [392, 440, 493.88, 523.25, 493.88, 440, 392, 329.63, 392, 493.88, 587.33, 523.25]
+        },
+        {
+            id: 'peces',
+            titulo: 'Los peces en el río',
+            letra: 'Brilla el agua clara bajo un cielo invernal,<br>celebrando el milagro de la noche de Navidad.<br>Cantan los pastores al calor del hogar,<br>que ha nacido la dicha en este portal.',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/9/96/Los_peces_en_el_rio.ogg/Los_peces_en_el_rio.ogg.mp3',
+            notas: [329.63, 392, 440, 392, 329.63, 293.66, 329.63, 392, 523.25, 493.88, 440, 392]
+        },
+        {
+            id: 'noche-paz',
+            titulo: 'Noche de paz',
+            letra: 'Noche serena y clara de plata y calor,<br>donde el tiempo descansa envuelto en amor.<br>Todo duerme en calma bajo el resplandor,<br>de una estrella que guía con dulce fulgor.',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7c/Silent_Night_by_Kevin_MacLeod.ogg/Silent_Night_by_Kevin_MacLeod.ogg.mp3',
+            notas: [392, 440, 392, 329.63, 392, 440, 392, 329.63, 587.33, 587.33, 493.88, 523.25]
+        },
+        {
+            id: 'tamborilero',
+            titulo: 'El tamborilero',
+            letra: 'Con un ritmo sencillo y un latido fiel,<br>avanzamos alegres por un sendero cruel de frío.<br>No traemos riquezas ni oro de ley,<br>solo ganas de dar lo mejor a ese Rey.',
+            url: '',
+            notas: [293.66, 349.23, 440, 440, 392, 349.23, 293.66, 293.66, 349.23, 440, 466.16, 440]
+        },
+        {
+            id: 'burrito',
+            titulo: 'Mi burrito sabanero',
+            letra: 'Paso a paso avanzamos con mucha ilusión,<br>llevando villancicos y un gran corazón.<br>Si el camino es largo, no importa el andar,<br>porque juntos sabemos la fiesta celebrar.',
+            url: '',
+            notas: [392, 392, 493.88, 587.33, 523.25, 493.88, 440, 440, 523.25, 587.33, 523.25, 493.88]
+        },
+        {
+            id: 'belen',
+            titulo: 'Hacia Belén va una burra',
+            letra: 'Entre risas y cantos la noche se va,<br>repartiendo esperanza por donde pasará.<br>Que no falte el cariño ni un buen brindis de paz,<br>en estas fechas mágicas de Navidad.',
+            url: '',
+            notas: [349.23, 392, 440, 466.16, 440, 392, 349.23, 440, 466.16, 523.25, 466.16, 440]
+        }
+    ];
+
+    let villancicoSeleccionado = null;
+    let reproduciendoMelodia = false;
+    let timerMelodia = null;
+    let timerNotas = null;
+    let audioCtx = null;
+
+    function renderListaVillancicos() {
+        const cont = document.getElementById('lista-villancicos');
+        cont.innerHTML = '';
+        villancicos.forEach(v => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            const esActiva = villancicoSeleccionado && villancicoSeleccionado.id === v.id;
+            btn.classList.add('item-villancico');
+            if (esActiva) btn.classList.add('seleccionado');
+
+            btn.innerHTML = `
+                <span>🎵 ${v.titulo}</span>
+                ${esActiva ? '<span class="badge-fondo">De fondo</span>' : '<span style="font-size:0.76rem; color:var(--dorado-claro);">Poner de fondo</span>'}
+            `;
+            btn.onclick = () => elegirVillancicoFondo(v);
+            cont.appendChild(btn);
+        });
+    }
+
+    function abrirModalVillancicos() {
+        renderListaVillancicos();
+        document.getElementById('modal-villancicos').classList.add('activo');
+    }
+
+    function cerrarModalVillancicos() {
+        document.getElementById('modal-villancicos').classList.remove('activo');
+    }
+
+    function crearNotaMusical() {
+        const simbolos = ['♪', '♫', '♬'];
+        const nota = document.createElement('span');
+        nota.className = 'nota-flotante';
+        nota.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+        nota.style.left = (Math.random() * 92 + 4) + 'vw';
+        document.body.appendChild(nota);
+        setTimeout(() => nota.remove(), 6600);
+    }
+
+    function iniciarNotasFondo() {
+        clearInterval(timerNotas);
+        crearNotaMusical();
+        timerNotas = setInterval(() => {
+            if (reproduciendoMelodia && villancicoSeleccionado) {
+                crearNotaMusical();
+            }
+        }, 900);
+    }
+
+    function asegurarAudioContext() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+    }
+
+    function tocarNota(freq) {
+        const ctx = asegurarAudioContext();
+        if (!ctx) return;
+        try {
+            const ahora = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, ahora);
+            gain.gain.setValueAtTime(0.001, ahora);
+            gain.gain.linearRampToValueAtTime(0.22, ahora + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, ahora + 0.36);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ahora);
+            osc.stop(ahora + 0.38);
+        } catch (e) {}
+    }
+
+    function elegirVillancicoFondo(v) {
+        villancicoSeleccionado = v;
+        document.getElementById('nombre-villancico-activo').textContent = v.titulo;
+        document.getElementById('letra-villancico-activo').innerHTML = v.letra;
+        document.getElementById('barra-villancico').classList.add('visible');
+        renderListaVillancicos();
+
+        const audioEl = document.getElementById('reproductor-villancico');
+        clearInterval(timerMelodia);
+        reproduciendoMelodia = true;
+        document.getElementById('btn-pausar-villancico').textContent = '⏸ Pausar';
+        iniciarNotasFondo();
+
+        if (audioEl && v.url) {
+            audioEl.src = v.url;
+            audioEl.volume = 0.65;
+            audioEl.play().catch(() => {
+                iniciarSintetizadorVillancico(v);
+            });
+        } else {
+            if (audioEl) {
+                audioEl.pause();
+                audioEl.removeAttribute('src');
+            }
+            iniciarSintetizadorVillancico(v);
+        }
+
+        cerrarModalVillancicos();
+    }
+
+    function iniciarSintetizadorVillancico(v) {
+        clearInterval(timerMelodia);
+        let idx = 0;
+        tocarNota(v.notas[0]);
+        idx = 1;
+        timerMelodia = setInterval(() => {
+            if (!reproduciendoMelodia || !villancicoSeleccionado) return;
+            tocarNota(v.notas[idx % v.notas.length]);
+            idx++;
+        }, 420);
+    }
+
+    function alternarReproduccionVillancico() {
+        const btn = document.getElementById('btn-pausar-villancico');
+        const audioEl = document.getElementById('reproductor-villancico');
+
+        if (reproduciendoMelodia) {
+            reproduciendoMelodia = false;
+            clearInterval(timerMelodia);
+            if (audioEl) audioEl.pause();
+            btn.textContent = '▶ Reanudar';
+        } else {
+            if (!villancicoSeleccionado) return;
+            reproduciendoMelodia = true;
+            btn.textContent = '⏸ Pausar';
+            iniciarNotasFondo();
+            if (audioEl && villancicoSeleccionado.url) {
+                audioEl.play().catch(() => iniciarSintetizadorVillancico(villancicoSeleccionado));
+            } else {
+                iniciarSintetizadorVillancico(villancicoSeleccionado);
+            }
+        }
+    }
+
+    // 6. Regalo -> Libro de 4 páginas
+    const paginasLibro = [
+        `
+            <div class="num-pagina-top">Página 1 · Felicitación de Navidad</div>
+            <h2 class="titulo-pagina-libro">¡Feliz Navidad!</h2>
+            <p class="texto-pagina">
+                Que la magia de estas fiestas llene vuestros días de alegría, buenos momentos compartidos y paz en el hogar.
+            </p>
+            <p class="texto-pagina">
+                Con todo el espíritu navideño en rojo, dorado y plateado, os deseamos unas fiestas inolvidables. 🎄✨
+            </p>
+        `,
+        `
+            <div class="num-pagina-top">Página 2 · Receta mágica</div>
+            <h3 class="titulo-pagina-serif">🧑‍🍳 Receta del Elfo de la Suerte</h3>
+            <ul class="lista-libro">
+                <li><strong>3 tazas</strong> de risas en familia o con amigos.</li>
+                <li><strong>2 cucharadas</strong> de turrón, polvorones y chocolate caliente.</li>
+                <li><strong>1 pizca</strong> de nieve brillante y villancicos de fondo.</li>
+                <li><strong>Un buen abrazo</strong> para empezar las fiestas con energía.</li>
+            </ul>
+        `,
+        `
+            <div class="num-pagina-top">Página 3 · Horóscopo festivo</div>
+            <h3 class="titulo-pagina-serif">🔮 Predicciones Navideñas</h3>
+            <ul class="lista-libro">
+                <li><strong>El que llega tarde:</strong> Esta vez llegará a tiempo... o con el mejor dulce para compensar.</li>
+                <li><strong>El fan de la sobremesa:</strong> Alargará la charla hasta que toque brindar por el año nuevo.</li>
+                <li><strong>El alma del grupo:</strong> Pondrá el mejor villancico y animará la fiesta.</li>
+            </ul>
+        `,
+        `
+            <div class="num-pagina-top">Página 4 · ¡Feliz Año Nuevo 2027!</div>
+            <h2 class="titulo-pagina-libro">¡Feliz Año Nuevo 2027!</h2>
+            <p class="texto-pagina">
+                Que <strong>2027</strong> llegue cargado de salud, metas cumplidas, buenos planes y muchos motivos para sonreír.
+            </p>
+            <p class="texto-pagina">
+                ¡Por un nuevo año brillante y lleno de éxitos! 🥂🎆✨
+            </p>
+        `
+    ];
+
+    let paginaActual = 0;
+    let animandoRegalo = false;
+
+    function abrirRegaloYAbrirLibro() {
+        if (animandoRegalo) return;
+        animandoRegalo = true;
+
+        const regalo = document.getElementById('regalo-btn');
+        regalo.classList.remove('abierto');
+        regalo.classList.add('agitando');
+
+        setTimeout(() => {
+            regalo.classList.remove('agitando');
+            regalo.classList.add('abierto');
+            lanzarConfeti(regalo);
+            document.getElementById('btn-reabrir-libro').classList.add('visible');
+
+            setTimeout(() => {
+                abrirLibro(0);
+                animandoRegalo = false;
+            }, 350);
+        }, 550);
+    }
+
+    function abrirLibro(indice = 0) {
+        paginaActual = indice;
+        renderPaginaLibro();
+        document.getElementById('libro-backdrop').classList.add('activo');
+    }
+
+    function cerrarLibro() {
+        document.getElementById('libro-backdrop').classList.remove('activo');
+    }
+
+    function cambiarPagina(delta) {
+        const nueva = paginaActual + delta;
+        if (nueva >= 0 && nueva < paginasLibro.length) {
+            paginaActual = nueva;
+            renderPaginaLibro();
+        }
+    }
+
+    function renderPaginaLibro() {
+        const cont = document.getElementById('contenido-pagina-libro');
+        cont.style.animation = 'none';
+        void cont.offsetWidth;
+        cont.style.animation = 'pasarPagina 0.32s ease';
+        cont.innerHTML = paginasLibro[paginaActual];
+
+        document.getElementById('indicador-pagina').textContent = `Página ${paginaActual + 1} de ${paginasLibro.length}`;
+        document.getElementById('btn-pag-anterior').disabled = paginaActual === 0;
+        document.getElementById('btn-pag-siguiente').disabled = paginaActual === paginasLibro.length - 1;
+    }
+
+    // 7. Sobre -> Formulario -> Papá Noel
+    function abrirModalSobre() {
+        document.getElementById('paso-formulario').style.display = 'block';
+        document.getElementById('escena-santa').classList.remove('visible');
+        document.getElementById('modal-sobre').classList.add('activo');
+        document.getElementById('nombre-usuario').focus();
+    }
+
+    function cerrarModalSobre() {
+        document.getElementById('modal-sobre').classList.remove('activo');
+    }
+
+    function escaparHTML(texto) {
+        const div = document.createElement('div');
+        div.textContent = texto;
+        return div.innerHTML;
+    }
+
+    function enviarDeseo(event) {
+        event.preventDefault();
+        const nombre = document.getElementById('nombre-usuario').value.trim();
+        const deseo = document.getElementById('deseo-usuario').value.trim();
+
+        document.getElementById('paso-formulario').style.display = 'none';
+        document.getElementById('escena-santa').classList.add('visible');
+
+        const santa = document.getElementById('santa-animado');
+        santa.style.animation = 'none';
+        void santa.offsetWidth;
+        santa.style.animation = 'santaLlevaCarta 3.2s ease-in-out forwards';
+
+        document.getElementById('resumen-carta').innerHTML = `
+            <p style="margin:0 0 6px;"><strong>De:</strong> ${escaparHTML(nombre)}</p>
+            <p style="margin:0;"><strong>Deseo de Navidad:</strong> "${escaparHTML(deseo)}"</p>
+        `;
+
+        lanzarConfeti(document.querySelector('#modal-sobre .modal-caja'));
+        event.target.reset();
+    }
+
+    // 8. Confeti y nieve exterior
+    function lanzarConfeti(elemento) {
+        const rect = elemento.getBoundingClientRect();
+        const origenX = rect.left + rect.width / 2;
+        const origenY = rect.top + rect.height / 2;
+        const colores = ['#ef4444', '#fde68a', '#d4af37', '#ffffff', '#34d399'];
+
+        for (let i = 0; i < 50; i++) {
+            const confeti = document.createElement('div');
+            confeti.classList.add('confeti');
+            confeti.style.left = origenX + 'px';
+            confeti.style.top = origenY + 'px';
+            confeti.style.backgroundColor = colores[Math.floor(Math.random() * colores.length)];
+
+            const angulo = Math.random() * Math.PI * 2;
+            const velocidad = Math.random() * 210 + 70;
+            const dx = Math.cos(angulo) * velocidad;
+            const dy = Math.sin(angulo) * velocidad - 100;
+            const rot = Math.random() * 720 - 360;
+
+            document.body.appendChild(confeti);
+
+            confeti.animate([
+                { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },
+                { transform: `translate(${dx}px, ${dy}px) rotate(${rot}deg)`, opacity: 0 }
+            ], {
+                duration: Math.random() * 850 + 750,
+                easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                fill: 'forwards'
+            });
+
+            setTimeout(() => confeti.remove(), 1700);
+        }
+    }
+
+    function crearCopo() {
+        const copo = document.createElement('div');
+        copo.classList.add('nieve');
+        const esDorado = Math.random() > 0.7;
+        copo.innerHTML = esDorado ? '✦' : '❄';
+        copo.style.color = esDorado ? '#fde68a' : '#e2e8f0';
+        copo.style.fontSize = (Math.random() * 12 + 10) + 'px';
+        copo.style.left = Math.random() * 100 + 'vw';
+        copo.style.animationDuration = (Math.random() * 4 + 4.5) + 's';
+        copo.style.opacity = Math.random() * 0.65 + 0.25;
+        document.body.appendChild(copo);
+        setTimeout(() => copo.remove(), 9000);
+    }
+
+    inicializarLucesArbol();
+    cargarBolasPredeterminadas();
+    setInterval(updateCountdown, 1000);
+    setInterval(crearCopo, 220);
+    updateCountdown();
+</script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carta Navideña</title>
+  <link rel="stylesheet" href="grupo2.css">
+</head>
+<body>
+
+  <!-- Checkbox oculto para abrir/cerrar la dedicatoria especial al pinchar la punta de la estrella (solo CSS) -->
+  <input type="checkbox" id="dedicatoria-judit" class="toggle-judit">
+
+  <!-- Cielo: luna y estrellas -->
+  <div class="cielo" aria-hidden="true">
+    <div class="luna"></div>
+    <span class="estrella-cielo ec1"></span>
+    <span class="estrella-cielo ec2"></span>
+    <span class="estrella-cielo ec3"></span>
+    <span class="estrella-cielo ec4"></span>
+    <span class="estrella-cielo ec5"></span>
+    <span class="estrella-cielo ec6"></span>
+    <span class="estrella-cielo ec7"></span>
+    <span class="estrella-cielo ec8"></span>
+    <span class="estrella-cielo ec9"></span>
+    <span class="estrella-cielo ec10"></span>
+    <span class="estrella-cielo ec11"></span>
+    <span class="estrella-cielo ec12"></span>
+  </div>
+
+  <!-- Colinas nevadas de fondo en toda la página -->
+  <div class="paisaje-fondo" aria-hidden="true">
+    <div class="colina-fondo colina-izq"></div>
+    <div class="colina-fondo colina-der"></div>
+  </div>
+
+  <!-- Capas de nieve continua en movimiento (detrás de la carta) -->
+  <div class="nieve-capa nieve-lejos" aria-hidden="true"></div>
+  <div class="nieve-capa nieve-media" aria-hidden="true"></div>
+
+  <!-- Carta principal -->
+  <main class="carta">
+    <!-- Detalles decorativos en las esquinas -->
+    <span class="esquina esq-si" aria-hidden="true"></span>
+    <span class="esquina esq-sd" aria-hidden="true"></span>
+    <span class="esquina esq-ii" aria-hidden="true"></span>
+    <span class="esquina esq-id" aria-hidden="true"></span>
+
+    <header class="cabecera">
+      <div class="acebo" aria-hidden="true">
+        <span class="hoja h-izq"></span>
+        <span class="hoja h-der"></span>
+        <span class="baya ba1"></span>
+        <span class="baya ba2"></span>
+        <span class="baya ba3"></span>
+      </div>
+      <h1>¡Feliz Navidad!</h1>
+      <p class="subtitulo">Pasa el cursor por las bolas para cambiarles el color y pincha la punta de la estrella ✨</p>
+    </header>
+
+    <!-- Escena invernal completa -->
+    <div class="escenario-wrap">
+      <section class="escenario" aria-label="Escena navideña con árbol decorado, regalos, farola y muñeco de nieve">
+      <!-- Resplandor nocturno detrás del árbol -->
+      <div class="aurora"></div>
+
+      <!-- Mini estrellas dentro del recuadro -->
+      <span class="estrellita es1"></span>
+      <span class="estrellita es2"></span>
+      <span class="estrellita es3"></span>
+      <span class="estrellita es4"></span>
+      <span class="estrellita es5"></span>
+      <span class="estrellita es6"></span>
+
+      <!-- Farola encendida a la izquierda -->
+      <div class="farola">
+        <div class="farola-sombrero"></div>
+        <div class="farola-cristal"></div>
+        <div class="farola-luz"></div>
+        <div class="farola-poste"></div>
+        <div class="farola-base"></div>
+      </div>
+
+      <!-- Bastón de caramelo junto al árbol -->
+      <div class="baston"></div>
+
+      <!-- Árbol de Navidad -->
+      <div class="arbol">
+        <div class="estrella-halo"></div>
+        <div class="estrella"></div>
+        <label for="dedicatoria-judit" class="punta-estrella" title="Pincha la punta de la estrella" aria-label="Abrir dedicatoria especial para la profesora Judit"></label>
+
+        <!-- Capas con sombra para dar profundidad -->
+        <div class="capa capa4-sombra"></div>
+        <div class="capa capa4"></div>
+        <div class="capa capa3-sombra"></div>
+        <div class="capa capa3"></div>
+        <div class="capa capa2-sombra"></div>
+        <div class="capa capa2"></div>
+        <div class="capa capa1-sombra"></div>
+        <div class="capa capa1"></div>
+
+        <div class="tronco"></div>
+
+        <!-- Guirnaldas doradas -->
+        <div class="guirnalda g1"></div>
+        <div class="guirnalda g2"></div>
+        <div class="guirnalda g3"></div>
+
+        <!-- Luces parpadeantes -->
+        <span class="luz l1"></span>
+        <span class="luz l2"></span>
+        <span class="luz l3"></span>
+        <span class="luz l4"></span>
+        <span class="luz l5"></span>
+        <span class="luz l6"></span>
+        <span class="luz l7"></span>
+        <span class="luz l8"></span>
+        <span class="luz l9"></span>
+        <span class="luz l10"></span>
+        <span class="luz l11"></span>
+        <span class="luz l12"></span>
+
+        <!-- Bolas interactivas (cambian de color, brillan y se balancean al pasar el cursor) -->
+        <div class="bola b1"></div>
+        <div class="bola b2"></div>
+        <div class="bola b3"></div>
+        <div class="bola b4"></div>
+        <div class="bola b5"></div>
+        <div class="bola b6"></div>
+        <div class="bola b7"></div>
+        <div class="bola b8"></div>
+        <div class="bola b9"></div>
+        <div class="bola b10"></div>
+        <div class="bola b11"></div>
+        <div class="bola b12"></div>
+        <div class="bola b13"></div>
+        <div class="bola b14"></div>
+        <div class="bola b15"></div>
+      </div>
+
+      <!-- Muñeco de nieve a la derecha -->
+      <div class="muneco">
+        <div class="sombrero">
+          <div class="sombrero-copa"></div>
+          <div class="sombrero-cinta"></div>
+          <div class="sombrero-ala"></div>
+        </div>
+        <div class="cabeza">
+          <span class="ojo o-izq"></span>
+          <span class="ojo o-der"></span>
+          <span class="mejilla m-izq"></span>
+          <span class="mejilla m-der"></span>
+          <span class="nariz"></span>
+        </div>
+        <div class="bufanda">
+          <div class="bufanda-cuello"></div>
+          <div class="bufanda-cola"></div>
+        </div>
+        <div class="cuerpo">
+          <span class="brazo br-izq"></span>
+          <span class="brazo br-der"></span>
+          <span class="boton bt1"></span>
+          <span class="boton bt2"></span>
+          <span class="boton bt3"></span>
+        </div>
+      </div>
+
+      <!-- Regalos debajo del árbol -->
+      <div class="regalos">
+        <div class="regalo r1">
+          <div class="lazo"></div>
+          <div class="tapa"></div>
+          <div class="caja"></div>
+        </div>
+        <div class="regalo r2">
+          <div class="lazo"></div>
+          <div class="tapa"></div>
+          <div class="caja"></div>
+        </div>
+        <div class="regalo r3">
+          <div class="lazo"></div>
+          <div class="tapa"></div>
+          <div class="caja"></div>
+        </div>
+        <div class="regalo r4">
+          <div class="lazo"></div>
+          <div class="tapa"></div>
+          <div class="caja"></div>
+        </div>
+      </div>
+
+      <!-- Suelo de nieve dentro del escenario -->
+      <div class="suelo-nieve suelo-atras"></div>
+        <div class="suelo-nieve suelo-frente"></div>
+      </section>
+    </div>
+
+    <!-- Mensaje desplegable solo con HTML y CSS (:checked) -->
+    <div class="zona-mensaje">
+      <input type="checkbox" id="abrir-dedicatoria" class="toggle-dedicatoria">
+      <label for="abrir-dedicatoria" class="boton-dedicatoria">
+        <span class="texto-abrir">🎁 Abrir dedicatoria especial</span>
+        <span class="texto-cerrar">✖ Cerrar dedicatoria</span>
+      </label>
+
+      <div class="dedicatoria">
+        <p>Que la magia de estas fiestas llene tu hogar de alegría, risas y buenos momentos. ¡Te deseo un próspero y genial 2027 cargado de salud y proyectos cumplidos!</p>
+        <p class="firma">— Con mucho cariño ❄️</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Capa de nieve cercana y copos cristalinos por delante de toda la página -->
+  <div class="nieve-capa nieve-cerca" aria-hidden="true"></div>
+  <div class="copos" aria-hidden="true">
+    <span class="copo cp1">❄</span>
+    <span class="copo cp2">❅</span>
+    <span class="copo cp3">✻</span>
+    <span class="copo cp4">❄</span>
+    <span class="copo cp5">❆</span>
+    <span class="copo cp6">❄</span>
+    <span class="copo cp7">❅</span>
+    <span class="copo cp8">✻</span>
+    <span class="copo cp9">❄</span>
+    <span class="copo cp10">❆</span>
+    <span class="copo cp11">❄</span>
+    <span class="copo cp12">❅</span>
+    <span class="copo cp13">✻</span>
+    <span class="copo cp14">❄</span>
+  </div>
+
+  <!-- Modal de dedicatoria especial para la profesora Judit (se abre al pinchar la punta de la estrella) -->
+  <div class="modal-judit" role="dialog" aria-modal="true" aria-labelledby="titulo-judit">
+    <label for="dedicatoria-judit" class="modal-fondo" aria-label="Cerrar dedicatoria"></label>
+    <div class="modal-contenido">
+      <label for="dedicatoria-judit" class="modal-cerrar" title="Cerrar" aria-label="Cerrar">✕</label>
+      <div class="modal-estrella" aria-hidden="true">⭐</div>
+      <h2 id="titulo-judit">Para mi profesora Judit</h2>
+      <div class="modal-separador" aria-hidden="true"></div>
+      <p>Querida profesora Judit,</p>
+      <p>Quiero aprovechar esta carta navideña para darte las gracias por toda tu paciencia, tu dedicación en cada clase y por ayudarnos siempre que lo necesitamos. Ojalá disfrutes de unas fiestas maravillosas llenas de descanso, alegría y buenos momentos.</p>
+      <p>¡Feliz Navidad y un próspero 2027! ✨</p>
+      <p class="modal-firma">— Con mucho cariño, Juan Carlos, Jaime y Hossin 🎄</p>
+      <label for="dedicatoria-judit" class="boton-cerrar-judit">Cerrar dedicatoria</label>
+    </div>
+  </div>
+
+</body>
+</html>

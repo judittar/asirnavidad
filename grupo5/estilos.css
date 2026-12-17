@@ -1,0 +1,748 @@
+/* =====================================================
+   estilos.css · Felicitación navideña
+   Creada por Fabricio José Hidalgo Sinkia y Marcos Gómez López
+
+   Un solo HTML con dos "páginas" dentro:
+   - <div id="inicio" class="principal">      → la felicitación
+   - <div id="regalo" class="pagina-regalo">  → foto del Camino de la Miranda y postal
+   Las reglas que cambian de una a otra llevan delante
+   su clase (.principal o .pagina-regalo).
+   ===================================================== */
+
+
+/* ====== VARIABLES DE COLOR ====== */
+:root {
+    --noche: #0f2a2a;
+    --pino: #1d5c45;
+    --pino-claro: #2a7a5c;
+    --acebo: #b3262e;
+    --oro: #e9b949;
+    --nieve: #f5f7fa;
+    --tronco: #6b4423;
+}
+
+
+/* ====== CAMBIO DE PÁGINA CON :target (solo CSS) ======
+   Por defecto se ve la felicitación y el regalo está oculto.
+   Al pinchar el botón (href="#regalo") el regalo pasa a ser el :target,
+   se muestra y se oculta la felicitación. El enlace "Volver"
+   (href="#inicio") deshace el cambio. El regalo va ANTES en el HTML
+   porque el selector ~ solo afecta a hermanos que vienen después. */
+#regalo { display: none; }
+#regalo:target { display: block; }
+#regalo:target ~ #inicio { display: none; }
+
+
+/* ====== BASE (las dos páginas) ====== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: radial-gradient(circle at top, #174646 0%, var(--noche) 70%);
+    color: var(--nieve);
+    line-height: 1.7;
+}
+
+a:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+footer a { color: var(--oro); }
+
+
+/* =====================================================
+   PÁGINA PRINCIPAL  (index.html)
+   ===================================================== */
+.principal {
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ====== NIEVE (solo CSS) ====== */
+.nieve { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+.nieve span {
+    position: absolute;
+    top: -20px;
+    width: 10px; height: 10px;
+    background: var(--nieve);
+    border-radius: 50%;
+    opacity: .8;
+    animation: caer 10s linear infinite;
+}
+.nieve span:nth-child(1)  { left: 5%;  animation-duration: 9s;  animation-delay: 0s; }
+.nieve span:nth-child(2)  { left: 15%; animation-duration: 12s; animation-delay: 2s;  width: 6px; height: 6px; }
+.nieve span:nth-child(3)  { left: 25%; animation-duration: 8s;  animation-delay: 4s; }
+.nieve span:nth-child(4)  { left: 35%; animation-duration: 11s; animation-delay: 1s;  width: 7px; height: 7px; }
+.nieve span:nth-child(5)  { left: 45%; animation-duration: 10s; animation-delay: 5s; }
+.nieve span:nth-child(6)  { left: 55%; animation-duration: 13s; animation-delay: 3s;  width: 6px; height: 6px; }
+.nieve span:nth-child(7)  { left: 65%; animation-duration: 9s;  animation-delay: 6s; }
+.nieve span:nth-child(8)  { left: 75%; animation-duration: 12s; animation-delay: 0s;  width: 8px; height: 8px; }
+.nieve span:nth-child(9)  { left: 85%; animation-duration: 10s; animation-delay: 2s; }
+.nieve span:nth-child(10) { left: 95%; animation-duration: 11s; animation-delay: 4s;  width: 6px; height: 6px; }
+
+@keyframes caer {
+    to { transform: translateY(105vh) translateX(30px); }
+}
+
+/* ====== CABECERA ====== */
+.principal header {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 3rem 1rem 1rem;
+}
+.principal header h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-style: italic;
+    font-weight: normal;
+    color: var(--oro);
+    text-shadow: 0 0 20px rgba(233, 185, 73, .4);
+}
+.principal header p { font-size: 1.2rem; opacity: .85; }
+
+/* ====== CONTENIDO ====== */
+.principal main {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 3rem;
+}
+.principal section { margin-bottom: 3rem; }
+
+.principal h2 {
+    color: var(--oro);
+    font-weight: normal;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--acebo);
+    padding-bottom: .3rem;
+}
+
+/* ====== ÁRBOL DE NAVIDAD ====== */
+figure { text-align: center; margin: 1.5rem 0 2.5rem; }
+
+.arbol {
+    position: relative;
+    width: 220px;
+    height: 300px;
+    margin: 0 auto;
+}
+.estrella {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 40px; height: 40px;
+    background: var(--oro);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    filter: drop-shadow(0 0 8px var(--oro));
+}
+.piso {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--pino);
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+.piso1 { top: 35px;  width: 110px; height: 90px; }
+.piso2 { top: 90px;  width: 160px; height: 100px; background: var(--pino-claro); }
+.piso3 { top: 150px; width: 210px; height: 120px; }
+.tronco {
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 36px; height: 35px;
+    background: var(--tronco);
+}
+.arbol .bola {
+    position: absolute;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    animation: brillo 2s ease-in-out infinite;
+}
+.b1 { top: 90px;  left: 95px;  background: var(--acebo); }
+.b2 { top: 140px; left: 70px;  background: var(--oro);   animation-delay: .5s; }
+.b3 { top: 150px; left: 130px; background: var(--acebo); animation-delay: 1s; }
+.b4 { top: 205px; left: 50px;  background: var(--oro);   animation-delay: 1.5s; }
+.b5 { top: 215px; left: 105px; background: var(--acebo); animation-delay: .3s; }
+.b6 { top: 205px; left: 155px; background: var(--oro);   animation-delay: .8s; }
+
+@keyframes brillo {
+    0%, 100% { opacity: 1;  box-shadow: 0 0 10px currentColor; }
+    50%      { opacity: .4; box-shadow: none; }
+}
+
+figcaption { font-style: italic; opacity: .8; margin-top: .8rem; }
+
+/* ====== MENSAJE ====== */
+blockquote {
+    background: rgba(255, 255, 255, .07);
+    border-left: 5px solid var(--oro);
+    padding: 1.2rem 1.5rem;
+    font-size: 1.2rem;
+    font-style: italic;
+    border-radius: 0 12px 12px 0;
+}
+blockquote cite { display: block; margin-top: .6rem; font-size: .95rem; opacity: .7; }
+
+/* ====== LISTA DE DESEOS ====== */
+ul.deseos { list-style: none; }
+ul.deseos li {
+    padding: .5rem 0 .5rem 2rem;
+    position: relative;
+}
+ul.deseos li::before {
+    content: "❄";
+    position: absolute;
+    left: 0;
+    color: var(--oro);
+}
+
+/* ====== TABLA DE FECHAS ====== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, .06);
+}
+caption { text-align: left; padding-bottom: .5rem; font-style: italic; opacity: .8; }
+th, td { padding: .7rem 1rem; text-align: left; }
+thead th { background: var(--acebo); }
+tbody tr:nth-child(even) { background: rgba(255, 255, 255, .06); }
+tbody tr:hover { background: rgba(233, 185, 73, .2); }
+
+/* ====== BOTÓN DEL REGALO ====== */
+.boton-regalo {
+    display: inline-block;
+    margin-top: .5rem;
+    padding: .8rem 1.6rem;
+    background: var(--acebo);
+    color: var(--nieve);
+    text-decoration: none;
+    font-size: 1.1rem;
+    border: 2px solid var(--oro);
+    border-radius: 30px;
+}
+.boton-regalo:hover { background: var(--oro); color: var(--noche); }
+
+/* ====== NOTA MANUSCRITA (toque humano) ====== */
+.nota {
+    background: #fbf3dc;
+    color: #3b2a1a;
+    font-family: "Segoe Script", "Bradley Hand", "Brush Script MT", cursive;
+    font-size: 1.2rem;
+    line-height: 1.9;
+    padding: 1.8rem 2rem;
+    border-radius: 4px;
+    transform: rotate(-1.2deg);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .4);
+    border-top: 8px solid var(--acebo);
+}
+.nota p + p { margin-top: .8rem; }
+.nota .pd { font-size: 1rem; opacity: .8; }
+.firmas {
+    margin-top: 1.2rem;
+    text-align: right;
+    color: var(--acebo);
+    font-size: 1.4rem;
+    line-height: 1.5;
+}
+.firmas span { display: block; }
+
+/* ====== PIE ====== */
+.principal footer {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem 1rem;
+    background: rgba(0, 0, 0, .3);
+}
+.principal footer address { font-style: normal; margin-top: .5rem; opacity: .8; }
+.firma { font-size: 1.5rem; color: var(--oro); font-style: italic; }
+
+
+/* =====================================================
+   LA BOLA DE NIEVE (la usa la página principal)
+   Todo dibujado con CSS (cajas, clip-path y degradados).
+   El botón "Agita la bola" es un <label> de un checkbox oculto:
+   con #agitar:checked ~ ... cambiamos la escena sin JavaScript.
+   ===================================================== */
+.oculto {
+    position: absolute;
+    width: 1px; height: 1px;
+    opacity: 0;
+}
+
+
+.sala {
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 3rem;
+    text-align: center;
+}
+
+/* ====== LA BOLA ====== */
+.globo-zona { width: 320px; margin: 0 auto; }
+
+.globo {
+    position: relative;
+    z-index: 2;
+    width: 320px;
+    height: 320px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 30%, #1f4e6b 0%, #0f2742 60%, #081525 100%);
+    border: 4px solid rgba(255, 255, 255, .35);
+    box-shadow: inset 0 0 40px rgba(255, 255, 255, .2), 0 0 40px rgba(120, 200, 255, .25);
+}
+/* Estrellas (una sola caja con varias sombras) */
+.globo::before {
+    content: "";
+    position: absolute;
+    top: 40px; left: 50px;
+    width: 3px; height: 3px;
+    background: #fff;
+    box-shadow: 70px 20px #fff, 130px -10px #fff, 200px 34px #fff, 30px 70px #fff, 240px 90px #fff;
+    animation: titilar 3s ease-in-out infinite alternate;
+}
+/* Reflejo del cristal */
+.globo::after {
+    content: "";
+    position: absolute;
+    top: 26px; left: 42px;
+    width: 76px; height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .22);
+    transform: rotate(-30deg);
+    filter: blur(2px);
+}
+@keyframes titilar { to { opacity: .3; } }
+
+.luna {
+    position: absolute;
+    top: 38px; right: 62px;
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: #fff6d6;
+    box-shadow: 0 0 25px rgba(255, 246, 214, .7);
+}
+
+/* Abetos: triángulos con clip-path */
+.abeto {
+    position: absolute;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.a1 { left: 34px;  bottom: 96px; width: 58px; height: 96px; background: var(--pino-claro); }
+.a2 { right: 34px; bottom: 90px; width: 48px; height: 80px; background: var(--pino); }
+
+/* La casita */
+.casa {
+    position: absolute;
+    left: 105px; bottom: 90px;
+    width: 110px; height: 70px;
+    background: #8b3a2f;
+}
+.tejado {
+    position: absolute;
+    top: -40px; left: -12px;
+    z-index: 1;
+    width: 134px; height: 44px;
+    background: linear-gradient(#f5f7fa 0 30%, #5a2a22 30%);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.chimenea {
+    position: absolute;
+    top: -34px; right: 16px;
+    width: 14px; height: 28px;
+    background: #5a2a22;
+}
+/* Humo */
+.chimenea::after {
+    content: "";
+    position: absolute;
+    bottom: 100%; left: 1px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .5);
+    animation: humo 4s ease-out infinite;
+}
+@keyframes humo {
+    from { transform: translate(0, 0) scale(.6); opacity: .8; }
+    to   { transform: translate(18px, -50px) scale(1.8); opacity: 0; }
+}
+.ventana {
+    position: absolute;
+    top: 18px; left: 16px;
+    width: 26px; height: 26px;
+    background: var(--oro);
+    border: 3px solid #3b2a1a;
+    box-shadow: 0 0 18px var(--oro);
+    animation: luz 2.5s ease-in-out infinite alternate;
+}
+@keyframes luz { to { box-shadow: 0 0 8px var(--oro); } }
+.puerta {
+    position: absolute;
+    bottom: 0; right: 18px;
+    width: 24px; height: 38px;
+    background: #3b2a1a;
+    border-radius: 12px 12px 0 0;
+}
+
+/* Suelo nevado */
+.suelo {
+    position: absolute;
+    left: -20%; right: -20%; bottom: -70px;
+    height: 150px;
+    border-radius: 50%;
+    background: var(--nieve);
+}
+
+/* ====== LA NIEVE: 18 copos que caen ====== */
+.copos { position: absolute; inset: 0; pointer-events: none; }
+.copos span {
+    position: absolute;
+    top: -10px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: .85;
+    animation: nevar 9s linear infinite;
+}
+@keyframes nevar {
+    to { transform: translate(18px, 340px); }
+}
+.copos span:nth-child(1) { left: 40%; width: 6px; height: 6px; animation-duration: 10s; animation-delay: -1.7s; }
+.copos span:nth-child(2) { left: 77%; width: 8px; height: 8px; animation-duration: 8s; animation-delay: -3.4s; }
+.copos span:nth-child(3) { left: 22%; width: 4px; height: 4px; animation-duration: 11s; animation-delay: -5.1s; }
+.copos span:nth-child(4) { left: 59%; width: 6px; height: 6px; animation-duration: 9s; animation-delay: -6.8s; }
+.copos span:nth-child(5) { left: 4%; width: 8px; height: 8px; animation-duration: 7s; animation-delay: -8.5s; }
+.copos span:nth-child(6) { left: 41%; width: 4px; height: 4px; animation-duration: 10s; animation-delay: -1.2s; }
+.copos span:nth-child(7) { left: 78%; width: 6px; height: 6px; animation-duration: 8s; animation-delay: -2.9s; }
+.copos span:nth-child(8) { left: 23%; width: 8px; height: 8px; animation-duration: 11s; animation-delay: -4.6s; }
+.copos span:nth-child(9) { left: 60%; width: 4px; height: 4px; animation-duration: 9s; animation-delay: -6.3s; }
+.copos span:nth-child(10) { left: 5%; width: 6px; height: 6px; animation-duration: 7s; animation-delay: -8.0s; }
+.copos span:nth-child(11) { left: 42%; width: 8px; height: 8px; animation-duration: 10s; animation-delay: -0.7s; }
+.copos span:nth-child(12) { left: 79%; width: 4px; height: 4px; animation-duration: 8s; animation-delay: -2.4s; }
+.copos span:nth-child(13) { left: 24%; width: 6px; height: 6px; animation-duration: 11s; animation-delay: -4.1s; }
+.copos span:nth-child(14) { left: 61%; width: 8px; height: 8px; animation-duration: 9s; animation-delay: -5.8s; }
+.copos span:nth-child(15) { left: 6%; width: 4px; height: 4px; animation-duration: 7s; animation-delay: -7.5s; }
+.copos span:nth-child(16) { left: 43%; width: 6px; height: 6px; animation-duration: 10s; animation-delay: -0.2s; }
+.copos span:nth-child(17) { left: 80%; width: 8px; height: 8px; animation-duration: 8s; animation-delay: -1.9s; }
+.copos span:nth-child(18) { left: 25%; width: 4px; height: 4px; animation-duration: 11s; animation-delay: -3.6s; }
+
+/* ====== LA PEANA ====== */
+.peana {
+    position: relative;
+    z-index: 1;
+    width: 260px;
+    height: 54px;
+    margin: -22px auto 0;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(#8a2630, var(--acebo));
+    border: 3px solid var(--oro);
+    border-radius: 12px 12px 28px 28px;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, .5);
+    color: var(--oro);
+    font-style: italic;
+}
+
+/* ====== BOTÓN AGITAR ====== */
+.boton-agitar {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: .8rem 1.8rem;
+    background: var(--acebo);
+    color: var(--nieve);
+    border: 2px solid var(--oro);
+    border-radius: 30px;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+.boton-agitar:hover { background: var(--oro); color: var(--noche); }
+.boton-agitar .no { display: none; }
+.oculto:focus-visible ~ .boton-agitar { outline: 3px solid var(--oro); outline-offset: 4px; }
+
+/* ====== EL DESEO (oculto hasta agitar) ====== */
+.deseo {
+    display: none;
+    max-width: 520px;
+    margin: 2rem auto 0;
+    padding: 1.6rem 1.8rem;
+    background: #fbf3dc;
+    color: #3b2a1a;
+    border-top: 8px solid var(--acebo);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .4);
+    font-family: "Segoe Script", "Bradley Hand", "Brush Script MT", cursive;
+    line-height: 1.9;
+    transform: rotate(-1deg);
+}
+.deseo h2 {
+    border: 0;
+    font-size: 1.4rem;
+    color: var(--acebo);
+    margin-bottom: .6rem;
+}
+.deseo p + p { margin-top: .6rem; }
+.deseo code { font-family: Consolas, "Courier New", monospace; color: var(--pino); }
+
+/* ====== LO QUE PASA AL AGITAR (:checked) ====== */
+.oculto:checked ~ .globo-zona .globo { animation: sacudir .5s ease-in-out 3; }
+.oculto:checked ~ .globo-zona .copos span { animation-duration: 2.4s; opacity: 1; }
+.oculto:checked ~ .deseo { display: block; animation: aparecer .8s 1.2s both; }
+.oculto:checked ~ .boton-agitar .si { display: none; }
+.oculto:checked ~ .boton-agitar .no { display: inline; }
+
+@keyframes sacudir {
+    25% { transform: translateX(-10px) rotate(-4deg); }
+    75% { transform: translateX(10px) rotate(4deg); }
+}
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(20px) rotate(-1deg); }
+}
+
+
+
+/* =====================================================
+   PÁGINA DEL REGALO: FOTO Y POSTAL
+   ===================================================== */
+.pagina-regalo header {
+    text-align: center;
+    padding: 2rem 1rem 1rem;
+}
+.pagina-regalo header h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-style: italic;
+    font-weight: normal;
+    color: var(--oro);
+}
+.pagina-regalo header a { color: var(--oro); }
+.pagina-regalo main { max-width: 900px; margin: 0 auto; }
+.pagina-regalo h2 {
+    display: inline-block;
+    color: var(--oro);
+    font-weight: normal;
+    font-size: 1.8rem;
+    border-bottom: 2px solid var(--acebo);
+    padding-bottom: .3rem;
+}
+.pagina-regalo footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: rgba(0, 0, 0, .3);
+}
+
+/* ====== FOTO TIPO POLAROID ====== */
+.foto-miranda {
+    padding: 3rem 1.5rem;
+    border-top: 1px dashed rgba(233, 185, 73, .4);
+}
+.polaroid {
+    position: relative;
+    width: min(420px, 100%);
+    margin: 0 auto;
+    padding: 14px 14px 18px;
+    background: #fbf3dc;
+    transform: rotate(2deg);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .5);
+}
+/* Cinta adhesiva */
+.polaroid::before {
+    content: "";
+    position: absolute;
+    top: -14px; left: 50%;
+    width: 110px; height: 28px;
+    transform: translateX(-50%) rotate(-3deg);
+    background: rgba(233, 185, 73, .65);
+}
+.polaroid .foto {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 260px;
+    background: linear-gradient(135deg, var(--pino-claro), var(--noche));
+    color: var(--nieve);
+    text-align: center;
+}
+.polaroid .foto span { padding: 1rem; font-size: .95rem; line-height: 1.5; }
+/* La foto se pone ENCIMA del aviso: si el archivo existe lo tapa; si no, se ve el aviso */
+.polaroid .foto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("camino-de-la-miranda.jpg") center / cover no-repeat;
+}
+.polaroid figcaption {
+    margin-top: .9rem;
+    color: #3b2a1a;
+    opacity: 1;
+    font-family: "Segoe Script", "Bradley Hand", "Brush Script MT", cursive;
+    font-style: normal;
+}
+
+/* ====== POSTAL INTERACTIVA ======
+   Truco del checkbox: el input oculto pasa a :checked al pinchar el label
+   y con input:checked + .carta giramos la postal 180 grados.
+   Las dos caras ocupan la misma celda del grid y backface-visibility
+   esconde la que mira hacia atrás. */
+.zona-postal {
+    padding: 3rem 1.5rem 4rem;
+    border-top: 1px dashed rgba(233, 185, 73, .4);
+    text-align: center;
+}
+.postal {
+    position: relative;
+    max-width: 640px;
+    margin: 1.5rem auto 0;
+    perspective: 1200px;
+    text-align: left;
+}
+.carta {
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform .9s ease;
+}
+.oculto:checked + .carta { transform: rotateY(180deg); }
+.oculto:focus-visible + .carta .delantera { outline: 3px solid var(--oro); outline-offset: 5px; }
+
+.cara {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 10px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .5);
+}
+
+/* Delantera */
+.delantera {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    min-height: 380px;
+    padding: 2rem;
+    cursor: pointer;
+    background: linear-gradient(160deg, #c83540, var(--acebo) 60%, #7d161d);
+    border: 4px solid var(--oro);
+    color: var(--nieve);
+}
+.delantera::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 2px dashed rgba(233, 185, 73, .6);
+    border-radius: 6px;
+    pointer-events: none;
+}
+.sello {
+    position: absolute;
+    top: 22px; right: 22px;
+    display: grid;
+    place-items: center;
+    width: 54px; height: 64px;
+    background: var(--nieve);
+    color: var(--acebo);
+    font-size: 1.6rem;
+    border: 3px dotted var(--acebo);
+    transform: rotate(4deg);
+}
+.titulo-postal {
+    font-size: clamp(2rem, 7vw, 3rem);
+    font-style: italic;
+    color: var(--oro);
+    text-align: center;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, .4);
+}
+.pista {
+    padding: .7rem 1.4rem;
+    background: var(--nieve);
+    color: var(--acebo);
+    border-radius: 30px;
+    font-size: 1.1rem;
+    animation: latido 1.8s ease-in-out infinite;
+}
+@keyframes latido {
+    50% { transform: scale(1.07); }
+}
+
+/* Trasera */
+.trasera {
+    transform: rotateY(180deg);
+    padding: 2rem 1.8rem;
+    background: #fbf3dc;
+    color: #3b2a1a;
+    border-top: 8px solid var(--acebo);
+}
+.trasera h3 {
+    font-family: "Segoe Script", "Bradley Hand", "Brush Script MT", cursive;
+    font-size: 1.6rem;
+    font-weight: normal;
+    color: var(--acebo);
+}
+.trasera .subtitulo { font-style: italic; opacity: .8; margin-bottom: 1rem; }
+
+.programa { list-style: none; }
+.programa li {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    align-items: center;
+    gap: .4rem .8rem;
+    padding: .7rem 0;
+    border-bottom: 1px dashed rgba(59, 42, 26, .35);
+}
+.programa strong { color: var(--acebo); }
+.programa em { display: block; font-size: .95rem; opacity: .75; }
+
+/* QR de bases e inscripción (como en el cartel) */
+.qrs {
+    grid-column: 2;
+    display: flex;
+    gap: .8rem;
+}
+.qr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .2rem;
+    font-size: .85rem;
+    font-weight: bold;
+    color: #3b2a1a;
+    text-decoration: none;
+}
+.qr img {
+    display: block;
+    width: 84px;
+    height: 84px;
+    padding: 4px;
+    background: #fff;
+    border: 1px solid rgba(59, 42, 26, .3);
+    border-radius: 4px;
+}
+.qr:hover img { outline: 3px solid var(--acebo); }
+.qr:focus-visible { outline: 3px solid var(--acebo); outline-offset: 3px; }
+/* En pantallas anchas los QR van a la derecha de cada torneo */
+@media (min-width: 600px) {
+    .programa li { grid-template-columns: 5.5rem 1fr auto; }
+    .qrs { grid-column: 3; }
+}
+
+.nota-postal { margin-top: 1rem; font-size: .95rem; opacity: .8; }
+
+.cerrar {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: .5rem 1.2rem;
+    background: var(--acebo);
+    color: var(--nieve);
+    border-radius: 30px;
+    cursor: pointer;
+}
+.cerrar:hover { background: #7d161d; }
+
+
+/* =====================================================
+   ACCESIBILIDAD: respeta a quien no quiere animaciones
+   ===================================================== */
+@media (prefers-reduced-motion: reduce) {
+    .nieve span, .arbol .bola, .globo, .globo::before, .copos span,
+    .ventana, .chimenea::after, .deseo, .pista { animation: none !important; }
+    .carta { transition: none; }
+}
